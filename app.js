@@ -19,6 +19,8 @@
     let selectedMode = 'DUO QUEUE';
     let rangeShots = 5, rangeScore = 0, rangeActive = false;
     let reactionWaiting = false, reactionReady = false, reactionStartedAt = 0, reactionTimer = null;
+    let dartsScore = 0, dartsLeft = 3;
+    const dartOrder = [20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
     const modeInfo = {
       duo: ['DUO QUEUE', 'Вечер на двоих: выбираем игру и собираем состав.'],
       chill: ['VOICE LOUNGE', 'Без спешки: голосовой чат и свободная тема для разговора.'],
@@ -26,6 +28,32 @@
       mystery: ['RANDOM NIGHT', 'Случайный выбор решит, с чего начнём.']
     };
     const petMarkup = '<div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-brow left"></div><div class="char-brow right"></div><div class="char-eyes"><i class="char-eye"></i><i class="char-eye"></i></div><div class="char-cheek left"></div><div class="char-cheek right"></div><div class="char-whiskers left"></div><div class="char-whiskers right"></div><div class="char-muzzle"></div><div class="char-nose"></div><div class="char-mouth"></div><div class="char-body"></div><div class="char-heart">♥</div>';
+
+    const throwDart = (event) => {
+      if (dartsLeft <= 0) return;
+      const board = $('dartBoard');
+      const rect = board.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+      const y = (event.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+      const radius = Math.sqrt(x*x + y*y);
+      let points = 0, label = 'Мимо — 0';
+      if (radius <= 0.045) { points = 50; label = 'Яблочко — 50'; }
+      else if (radius <= 0.105) { points = 25; label = 'Внешний центр — 25'; }
+      else if (radius <= 0.95) {
+        let angle = (Math.atan2(x, -y) + Math.PI * 2) % (Math.PI * 2);
+        const index = Math.floor((angle + Math.PI / 20) / (Math.PI / 10)) % 20;
+        const base = dartOrder[index];
+        if (radius >= 0.89) { points = base * 2; label = 'Double ' + base + ' — ' + points; }
+        else if (radius >= 0.57 && radius <= 0.64) { points = base * 3; label = 'Triple ' + base + ' — ' + points; }
+        else { points = base; label = 'Сектор ' + base + ' — ' + points; }
+      }
+      dartsScore += points; dartsLeft--;
+      setText('dartsScore', String(dartsScore)); setText('dartsLeft', String(dartsLeft));
+      const prev = $('dartsLog');
+      if (prev) prev.textContent = (prev.textContent === 'Попадания появятся здесь.' ? '' : prev.textContent + ' · ') + label;
+      setText('dartsFeedback', dartsLeft ? 'Есть! Осталось дротиков: ' + dartsLeft + '.' : 'Раунд завершён! Итог: ' + dartsScore + ' очков из 180.');
+      if (!dartsLeft) toast('Дартс: ' + dartsScore + ' очков!');
+    };
 
     const selectMode = card => {
       const key = card.dataset.mode;
@@ -341,6 +369,9 @@
     });
     document.querySelectorAll('[data-hit]').forEach(hit => { hit.disabled = true; });
 
+    $('dartBoard')?.addEventListener('click', throwDart);
+    $('dartBoard')?.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); const rect = $('dartBoard').getBoundingClientRect(); throwDart({clientX: rect.left + rect.width/2, clientY: rect.top + rect.height/2}); } });
+    $('dartsResetBtn')?.addEventListener('click', () => { dartsScore = 0; dartsLeft = 3; setText('dartsScore','0'); setText('dartsLeft','3'); setText('dartsFeedback','Новый раунд! Бросай три дротика.'); setText('dartsLog','Попадания появятся здесь.'); });
     $('musicTrack')?.addEventListener('change', event => startMusic(event.target.value));
     $('answer')?.addEventListener('keydown', event => {
       if (event.key === 'Enter') $('solveBtn')?.click();
