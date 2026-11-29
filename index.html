@@ -88,6 +88,10 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 .range-hint{font-size:13px;color:#e7d5e4;line-height:1.6}
 @media(max-width:700px){.range-game{grid-template-columns:1fr}.target-board{width:min(245px,72vw)}}
 
+
+/* Reaction mini-game */
+.reaction-pad{min-height:145px;border:2px solid var(--line);border-radius:20px;display:grid;place-items:center;margin:16px 0;background:#26364b;color:white;font-size:clamp(24px,5vw,38px);font-weight:900;letter-spacing:2px;transition:background .12s}
+.reaction-pad.waiting{background:#9b343d}.reaction-pad.go{background:#16834d;box-shadow:0 0 28px #20d87966}
 </style></head>
 <body data-theme="neon">
 <header><div class="brand">FRIEND<span>CLUB</span> 🌟</div><div class="status" id="status">ЕСТЬ ИДЕЯ ДЛЯ ДРУЖЕСКОГО ВЕЧЕРА</div></header>
@@ -132,6 +136,13 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <button type="button" class="btn yes" id="rangeStartBtn">НАЧАТЬ ТИР 🎯</button>
 <button type="button" class="btn no" id="rangeResetBtn">СБРОСИТЬ</button></div></div></div></section>
 
+
+<section id="reactionGame"><div class="eyebrow">REACTION TEST / MINI GAME</div><h2>Проверь реакцию ⚡</h2>
+<div class="panel"><p class="lead">Нажми «Старт» и жди зелёный сигнал. Как только поле станет зелёным — жми по нему как можно быстрее!</p>
+<div class="reaction-pad" id="reactionPad" aria-live="polite">ГОТОВ?</div>
+<div class="actions"><button type="button" class="btn yes" id="reactionStartBtn">СТАРТ ⚡</button><button type="button" class="btn no" id="reactionHitBtn" disabled>ЖМИ!</button></div>
+<p class="range-hint" id="reactionFeedback" aria-live="polite">Тут проверяется скорость реакции, а не удача.</p></div></section>
+
 <section><div class="eyebrow">EVENING LOADOUT / 02</div><h2>Что берём с собой</h2><div class="mini-grid">
 <div class="mini"><div class="emoji">🍓</div><b>Перекус</b><p>Захватим что-нибудь вкусное и устроим перерыв между раундами.</p></div>
 <div class="mini"><div class="emoji">🎮</div><b>Игры и смех</b><p>Можно сыграть в PUBG или устроить свой маленький игровой вечер.</p></div>
@@ -156,4 +167,4 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
 <footer>FRIEND CLUB · NO PRESSURE · JUST GOOD VIBES</footer>
 <div class="music-panel" id="musicPanel" hidden><label for="musicTrack">ВЫБЕРИ МУЗЫКУ</label><select id="musicTrack"><option value="off">Без музыки</option><option value="lofi">Lo-fi вечер</option><option value="game">Game night</option><option value="soft">Мягкая мелодия</option></select><p id="musicStatus">Выбери настроение — музыка запускается после нажатия кнопки.</p></div><button class="music" id="musicBtn" aria-label="Открыть настройки музыки" aria-expanded="false">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
-<script src="./app.js?v=15" defer></script></body></html>
+<script src="./app.js?v=16" defer></script></body></html>
