@@ -82,6 +82,7 @@
         '',
         '📅 Время: ' + whenText,
         '🎮 Игра: ' + ($('playGame')?.value || 'PUBG'),
+        ...(($('playGame')?.value || 'PUBG') === 'PUBG' ? ['🗺️ Карта: ' + ($('playMap')?.value || 'Эрангель')] : []),
         '🕹️ Режим: ' + selectedMode,
         '🌙 Формат: ' + ($('playMood')?.value || 'Уютный вечер вдвоём 🧸'),
         ...(note ? ['💬 Заметка: ' + note] : []),
@@ -152,7 +153,9 @@
 
     // One delegated click handler keeps all controls working consistently on mobile and desktop.
     document.addEventListener('click', event => {
-      const themeButton = event.target.closest('[data-theme-choice]');
+      const clickTarget = event.target instanceof Element ? event.target : event.target?.parentElement;
+      if (!clickTarget) return;
+      const themeButton = clickTarget.closest('[data-theme-choice]');
       if (themeButton) {
         document.body.dataset.theme = themeButton.dataset.themeChoice;
         document.querySelectorAll('[data-theme-choice]').forEach(button => button.classList.toggle('active', button === themeButton));
@@ -161,13 +164,13 @@
         return;
       }
 
-      const modeButton = event.target.closest('[data-mode]');
+      const modeButton = clickTarget.closest('[data-mode]');
       if (modeButton) {
         selectMode(modeButton);
         return;
       }
 
-      const button = event.target.closest('button');
+      const button = clickTarget.closest('button');
       if (!button) return;
       switch (button.id) {
         case 'catBtn': selectPet('cat'); break;
