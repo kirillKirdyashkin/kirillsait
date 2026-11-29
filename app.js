@@ -32,7 +32,7 @@
       document.querySelectorAll('[data-mode]').forEach(item => item.classList.toggle('selected', item === card));
       selectedMode = info[0];
       setText('modeNote', 'Выбран режим: ' + info[0] + '. ' + info[1]);
-      if (key === 'chill' && $('playMood')) $('playMood').value = 'Нежное виртуальное свидание 💗';
+      if (key === 'chill' && $('playMood')) $('playMood').value = 'Спокойно поиграть и поболтать 🧸';
       if (key === 'challenge' && $('playMood')) $('playMood').value = 'Весёлый игровой вечер 🎉';
       if (key === 'mystery' && $('playGame')) {
         const games = ['PUBG', 'Minecraft', 'Roblox', 'Пока просто поболтаем'];
@@ -52,7 +52,7 @@
       setText('speech', cat ? 'Мяу. Кот-пилот готов к дуо.' : 'Гав! Пёс-компаньон готов к игре.');
       if ($('catBtn')) $('catBtn').classList.toggle('active', cat);
       if ($('dogBtn')) $('dogBtn').classList.toggle('active', !cat);
-      toast(cat ? 'Выбран котик 🐱' : 'Выбрана собачка 🐶');
+      toast(cat ? 'Котик выбран 🐱' : 'Собачка выбрана 🐶');
     };
 
     const compliments = [
@@ -65,29 +65,27 @@
 
     const makePlan = () => {
       const when = $('playWhen')?.value;
-      if (!when) {
-        setText('planFeedback', 'Выбери дату и время, и я составлю приглашение 💗');
-        $('playWhen')?.focus();
-        return null;
+      let whenLine = '🕒 Время: договоримся отдельно';
+      if (when) {
+        const date = new Date(when);
+        if (Number.isNaN(date.getTime())) {
+          setText('planFeedback', 'Проверь дату и время.');
+          return null;
+        }
+        whenLine = '📅 Время: ' + new Intl.DateTimeFormat('ru-RU', { dateStyle: 'full', timeStyle: 'short' }).format(date);
       }
-      const date = new Date(when);
-      if (Number.isNaN(date.getTime())) {
-        setText('planFeedback', 'Проверь дату и время.');
-        return null;
-      }
-      const whenText = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'full', timeStyle: 'short' }).format(date);
       const note = $('playNote')?.value.trim() || '';
       return [
-        'Есть предложение на вечер.',
+        'Есть идея для дружеского вечера! Без намёков — просто поиграть и классно провести время.
         '',
-        '📅 Время: ' + whenText,
+        whenLine,
         '🎮 Игра: ' + ($('playGame')?.value || 'PUBG'),
         ...(($('playGame')?.value || 'PUBG') === 'PUBG' ? ['🗺️ Карта: ' + ($('playMap')?.value || 'Эрангель')] : []),
         '🕹️ Режим: ' + selectedMode,
-        '🌙 Формат: ' + ($('playMood')?.value || 'Уютный вечер вдвоём 🧸'),
+        '🌟 Вайб: ' + ($('playMood')?.value || 'Спокойно поиграть и поболтать 🧸'),
         ...(note ? ['💬 Заметка: ' + note] : []),
         '',
-        'Если тебе подходит — залетай.'
+        'Если тебе подходит — залетай! Будет весело 🙂'
       ].join('\n');
     };
 
@@ -177,15 +175,15 @@
         case 'dogBtn': selectPet('dog'); break;
         case 'acceptBtn':
           setText('status', 'ТЫ В КОМАНДЕ 💗');
-          setText('speech', 'Отлично! Выбирай режим — я готов.');
+          setText('speech', 'Отлично! Выбирай режим — будет весело!');
           $('mascot')?.classList.add('celebrate');
           $('miniModes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          toast('УРА! ЛОББИ СОБРАНО 💗');
+          toast('КЛАСС! ДРУЖЕСКИЙ ВЕЧЕР НАЧИНАЕТСЯ 🌟');
           break;
         case 'noBtn':
           button.textContent = 'МОЖЕТ, ПОЗЖЕ ↺';
           button.style.transform = 'translate(0,0)';
-          setText('speech', 'Никакого давления. Буду рад, если передумаешь.');
+          setText('speech', 'Без проблем! Будем рады сыграть в другой раз.');
           toast('Решение за тобой 🙂');
           break;
         case 'solveBtn': {
@@ -222,7 +220,7 @@
           if (plan) {
             setText('planPreview', plan);
             setText('planFeedback', 'Открываем Telegram — выбери чат и отправь сообщение ✈️');
-            window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(plan), '_blank', 'noopener');
+            window.location.href = 'https://t.me/share/url?url=&text=' + encodeURIComponent(plan);
           }
           break;
         }
@@ -238,7 +236,7 @@
             setText('planPreview', plan);
             if (navigator.clipboard?.writeText) navigator.clipboard.writeText(plan).catch(() => {});
           }
-          window.open('https://t.me/' + username, '_blank', 'noopener');
+          window.location.href = 'https://t.me/' + username;
           setText('planFeedback', plan ? 'Чат открыт. Приглашение скопировано, если браузер разрешил копирование.' : 'Открываем Telegram.');
           break;
         }
