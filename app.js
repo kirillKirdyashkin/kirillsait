@@ -1,173 +1,255 @@
 'use strict';
-document.addEventListener('DOMContentLoaded', () => {
- const $ = id => document.getElementById(id);
- const toast = message => {
-  const node = $('toast');
-  if (!node) return;
-  node.textContent = message;
-  node.classList.add('show');
-  clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => node.classList.remove('show'), 2600);
- };
- document.querySelectorAll('[data-theme-choice]').forEach(btn => btn.addEventListener('click', () => {
-  document.body.dataset.theme = btn.dataset.themeChoice;
-  document.querySelectorAll('[data-theme-choice]').forEach(x => x.classList.toggle('active', x === btn));
-  $('status').textContent = 'ТЕМА ИЗМЕНЕНА';
- }));
- const petMarkup = '<div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-brow left"></div><div class="char-brow right"></div><div class="char-eyes"><i class="char-eye"></i><i class="char-eye"></i></div><div class="char-cheek left"></div><div class="char-cheek right"></div><div class="char-whiskers left"></div><div class="char-whiskers right"></div><div class="char-muzzle"></div><div class="char-nose"></div><div class="char-mouth"></div><div class="char-body"></div><div class="char-heart">♥</div>';
- function setPet(pet) {
-  const cat = pet === 'cat';
-  const mascot = $('mascot');
-  mascot.className = 'character ' + (cat ? 'cat3d' : 'dog3d');
-  mascot.innerHTML = petMarkup;
-  $('speech').textContent = cat ? 'Мяу. Кот-пилот готов к дуо.' : 'Гав! Пёс-компаньон готов к игре.';
-  $('catBtn').classList.toggle('active', cat);
-  $('dogBtn').classList.toggle('active', !cat);
- }
- $('catBtn').addEventListener('click', () => setPet('cat'));
- $('dogBtn').addEventListener('click', () => setPet('dog'));
- $('acceptBtn').addEventListener('click', () => {
-  $('status').textContent = 'ТЫ В КОМАНДЕ 💗';
-  $('speech').textContent = 'Отлично! Выбирай режим — я готов.';
-  $('mascot').classList.add('celebrate');
-  toast('ЛОББИ СОБРАНО. ПОЕХАЛИ?');
- });
- $('noBtn').addEventListener('click', () => {
-  const b = $('noBtn');
-  b.textContent = 'МОЖЕТ, ПОЗЖЕ ↺';
-  b.style.transform = 'translate(' + ((Math.random()-.5)*80) + 'px,' + ((Math.random()-.5)*35) + 'px)';
-  $('speech').textContent = 'Никакого давления. Буду рад, если передумаешь.';
-  toast('Решение за тобой 🙂');
- });
- function solve() {
-  const v = $('answer').value.toLowerCase();
-  const ok = ['тиммейт','шут','смех','команд','друз','поддерж'].some(x => v.includes(x));
-  $('feedback').textContent = ok ? 'Угадал(а)! Секрет открыт 💌' : 'Подсказка: хороший союзник, пара шуток или поддержка после сложного раунда.';
-  if (ok) $('secret').hidden = false;
- }
- $('solveBtn').addEventListener('click', solve);
- $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') solve(); });
- const compliments = ['Твой выбор персонажа сегодня подозрительно хорош. +5 к стилю.','С тобой даже лузстрик выглядит как сюжетный поворот.','Ты умеешь делать обычный вечер менее обычным.','Хороший дуо-партнёр — редкий дроп. Похоже, повезло.','Твой вайб: редкий предмет, который не хочется отдавать.'];
- $('complimentBtn').addEventListener('click', () => $('compliment').textContent = compliments[Math.floor(Math.random()*compliments.length)]);
- let selectedMode = 'DUO QUEUE';
- const modeDetails = {
-  duo:['DUO QUEUE','Вечер на двоих: выбираем игру и собираем состав.'],
-  chill:['VOICE LOUNGE','Без спешки: голосовой чат и свободная тема для разговора.'],
-  challenge:['CHALLENGE','Три раунда, три задания. Проигравший выбирает следующий режим.'],
-  mystery:['RANDOM NIGHT','Случайный выбор решит, с чего начнём.']
- };
- document.querySelectorAll('[data-mode]').forEach(card => {
-  const choose = () => {
-   document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('selected', x === card));
-   const detail = modeDetails[card.dataset.mode];
-   selectedMode = detail[0];
-   $('modeNote').textContent = 'Выбран режим: ' + detail[0] + '. ' + detail[1];
-   if (card.dataset.mode === 'chill') $('playMood').value = 'Нежное виртуальное свидание 💗';
-   if (card.dataset.mode === 'challenge') $('playMood').value = 'Весёлый игровой вечер 🎉';
-   if (card.dataset.mode === 'mystery') {
-    const games = ['PUBG','Minecraft','Roblox','Пока просто поболтаем'];
-    $('playGame').value = games[Math.floor(Math.random()*games.length)];
-   }
-   $('speech').textContent = 'Режим выбран: ' + detail[0] + '.';
+(() => {
+  const init = () => {
+    const $ = id => document.getElementById(id);
+    const setText = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+    const toast = message => {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => el.classList.remove('show'), 3200);
+    };
+    const announce = (message, target = 'status') => {
+      setText(target, message);
+      toast(message);
+    };
+
+    let selectedMode = 'DUO QUEUE';
+    const modeInfo = {
+      duo: ['DUO QUEUE', 'Вечер на двоих: выбираем игру и собираем состав.'],
+      chill: ['VOICE LOUNGE', 'Без спешки: голосовой чат и свободная тема для разговора.'],
+      challenge: ['CHALLENGE', 'Три раунда, три задания. Проигравший выбирает следующий режим.'],
+      mystery: ['RANDOM NIGHT', 'Случайный выбор решит, с чего начнём.']
+    };
+    const petMarkup = '<div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-brow left"></div><div class="char-brow right"></div><div class="char-eyes"><i class="char-eye"></i><i class="char-eye"></i></div><div class="char-cheek left"></div><div class="char-cheek right"></div><div class="char-whiskers left"></div><div class="char-whiskers right"></div><div class="char-muzzle"></div><div class="char-nose"></div><div class="char-mouth"></div><div class="char-body"></div><div class="char-heart">♥</div>';
+
+    const selectMode = card => {
+      const key = card.dataset.mode;
+      const info = modeInfo[key];
+      if (!info) return;
+      document.querySelectorAll('[data-mode]').forEach(item => item.classList.toggle('selected', item === card));
+      selectedMode = info[0];
+      setText('modeNote', 'Выбран режим: ' + info[0] + '. ' + info[1]);
+      if (key === 'chill' && $('playMood')) $('playMood').value = 'Нежное виртуальное свидание 💗';
+      if (key === 'challenge' && $('playMood')) $('playMood').value = 'Весёлый игровой вечер 🎉';
+      if (key === 'mystery' && $('playGame')) {
+        const games = ['PUBG', 'Minecraft', 'Roblox', 'Пока просто поболтаем'];
+        $('playGame').value = games[Math.floor(Math.random() * games.length)];
+      }
+      setText('speech', 'Режим выбран: ' + info[0] + '.');
+      toast('Выбран режим: ' + info[0]);
+    };
+
+    const selectPet = pet => {
+      const cat = pet === 'cat';
+      const mascot = $('mascot');
+      if (mascot) {
+        mascot.className = 'character ' + (cat ? 'cat3d' : 'dog3d');
+        mascot.innerHTML = petMarkup;
+      }
+      setText('speech', cat ? 'Мяу. Кот-пилот готов к дуо.' : 'Гав! Пёс-компаньон готов к игре.');
+      if ($('catBtn')) $('catBtn').classList.toggle('active', cat);
+      if ($('dogBtn')) $('dogBtn').classList.toggle('active', !cat);
+      toast(cat ? 'Выбран котик 🐱' : 'Выбрана собачка 🐶');
+    };
+
+    const compliments = [
+      'Твой выбор персонажа сегодня подозрительно хорош. +5 к стилю.',
+      'С тобой даже лузстрик выглядит как сюжетный поворот.',
+      'Ты умеешь делать обычный вечер менее обычным.',
+      'Хороший дуо-партнёр — редкий дроп. Похоже, повезло.',
+      'Твой вайб: редкий предмет, который не хочется отдавать.'
+    ];
+
+    const makePlan = () => {
+      const when = $('playWhen')?.value;
+      if (!when) {
+        setText('planFeedback', 'Выбери дату и время, и я составлю приглашение 💗');
+        $('playWhen')?.focus();
+        return null;
+      }
+      const date = new Date(when);
+      if (Number.isNaN(date.getTime())) {
+        setText('planFeedback', 'Проверь дату и время.');
+        return null;
+      }
+      const whenText = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'full', timeStyle: 'short' }).format(date);
+      const note = $('playNote')?.value.trim() || '';
+      return [
+        'Есть предложение на вечер.',
+        '',
+        '📅 Время: ' + whenText,
+        '🎮 Игра: ' + ($('playGame')?.value || 'PUBG'),
+        '🕹️ Режим: ' + selectedMode,
+        '🌙 Формат: ' + ($('playMood')?.value || 'Уютный вечер вдвоём 🧸'),
+        ...(note ? ['💬 Заметка: ' + note] : []),
+        '',
+        'Если тебе подходит — залетай.'
+      ].join('\n');
+    };
+
+    let audio = null, musicNodes = [], musicTimer = null, musicStep = 0, musicPlaying = false;
+    const tunes = {
+      lofi: [220, 261.63, 329.63, 293.66, 196, 246.94, 293.66, 261.63],
+      game: [261.63, 329.63, 392, 523.25, 392, 329.63, 440, 392],
+      soft: [293.66, 349.23, 440, 392, 329.63, 392, 493.88, 440]
+    };
+    const stopMusic = () => {
+      musicPlaying = false;
+      clearInterval(musicTimer);
+      musicNodes.forEach(node => { try { node.stop(); } catch (_) {} });
+      musicNodes = [];
+      setText('musicBtn', '♫');
+      setText('musicStatus', 'Музыка остановлена. Можно выбрать другой трек.');
+    };
+    const tone = (frequency, duration, type, volume, delay) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, audio.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(volume, audio.currentTime + delay + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + delay + duration);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start(audio.currentTime + delay);
+      oscillator.stop(audio.currentTime + delay + duration + 0.03);
+      musicNodes.push(oscillator);
+      oscillator.onended = () => { musicNodes = musicNodes.filter(node => node !== oscillator); };
+    };
+    const startMusic = async kind => {
+      stopMusic();
+      if (kind === 'off') {
+        setText('musicStatus', 'Музыка выключена.');
+        return;
+      }
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) throw new Error('AudioContext unavailable');
+        if (!audio) audio = new AudioContextClass();
+        if (audio.state === 'suspended') await audio.resume();
+        musicPlaying = true;
+        musicStep = 0;
+        const sequence = tunes[kind] || tunes.lofi;
+        const tick = () => {
+          if (!musicPlaying) return;
+          const frequency = sequence[musicStep % sequence.length];
+          tone(frequency, 0.48, 'sine', 0.035, 0);
+          if (kind === 'game' && musicStep % 2 === 0) tone(frequency / 2, 0.38, 'triangle', 0.018, 0);
+          if (kind === 'lofi' && musicStep % 2 === 0) tone(frequency * 1.5, 0.28, 'sine', 0.009, 0.04);
+          musicStep++;
+        };
+        tick();
+        musicTimer = setInterval(tick, 520);
+        setText('musicBtn', 'Ⅱ');
+        setText('musicStatus', 'Играет: ' + $('musicTrack').selectedOptions[0].textContent + '. Нажми ♫, чтобы остановить.');
+      } catch (_) {
+        setText('musicStatus', 'Не удалось запустить звук. Проверь разрешение звука в браузере.');
+      }
+    };
+
+    // One delegated click handler keeps all controls working consistently on mobile and desktop.
+    document.addEventListener('click', event => {
+      const themeButton = event.target.closest('[data-theme-choice]');
+      if (themeButton) {
+        document.body.dataset.theme = themeButton.dataset.themeChoice;
+        document.querySelectorAll('[data-theme-choice]').forEach(button => button.classList.toggle('active', button === themeButton));
+        setText('status', 'ТЕМА ИЗМЕНЕНА');
+        toast('Тема изменена');
+        return;
+      }
+
+      const modeButton = event.target.closest('[data-mode]');
+      if (modeButton) {
+        selectMode(modeButton);
+        return;
+      }
+
+      const button = event.target.closest('button');
+      if (!button) return;
+      switch (button.id) {
+        case 'catBtn': selectPet('cat'); break;
+        case 'dogBtn': selectPet('dog'); break;
+        case 'acceptBtn':
+          setText('status', 'ТЫ В КОМАНДЕ 💗');
+          setText('speech', 'Отлично! Выбирай режим — я готов.');
+          $('mascot')?.classList.add('celebrate');
+          $('miniModes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          toast('УРА! ЛОББИ СОБРАНО 💗');
+          break;
+        case 'noBtn':
+          button.textContent = 'МОЖЕТ, ПОЗЖЕ ↺';
+          button.style.transform = 'translate(0,0)';
+          setText('speech', 'Никакого давления. Буду рад, если передумаешь.');
+          toast('Решение за тобой 🙂');
+          break;
+        case 'solveBtn': {
+          const answer = ($('answer')?.value || '').toLowerCase();
+          const correct = ['тиммейт', 'шут', 'смех', 'команд', 'друз', 'поддерж'].some(word => answer.includes(word));
+          setText('feedback', correct ? 'Угадал(а)! Секрет открыт 💌' : 'Подсказка: хороший союзник, пара шуток или поддержка после сложного раунда.');
+          if (correct && $('secret')) $('secret').hidden = false;
+          break;
+        }
+        case 'complimentBtn':
+          setText('compliment', compliments[Math.floor(Math.random() * compliments.length)]);
+          toast('Бонус обновлён ✨');
+          break;
+        case 'musicBtn': {
+          const panel = $('musicPanel');
+          if (!panel) break;
+          panel.hidden = !panel.hidden;
+          button.setAttribute('aria-expanded', String(!panel.hidden));
+          if (panel.hidden && musicPlaying) stopMusic();
+          else if (!panel.hidden) setText('musicStatus', 'Выбери трек в списке ниже.');
+          break;
+        }
+        case 'makePlanBtn': {
+          const plan = makePlan();
+          if (plan) {
+            setText('planPreview', plan);
+            setText('planFeedback', 'План готов! Теперь можно поделиться им в Telegram ✨');
+            toast('Приглашение собрано');
+          }
+          break;
+        }
+        case 'telegramBtn': {
+          const plan = makePlan();
+          if (plan) {
+            setText('planPreview', plan);
+            setText('planFeedback', 'Открываем Telegram — выбери чат и отправь сообщение ✈️');
+            window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(plan), '_blank', 'noopener');
+          }
+          break;
+        }
+        case 'openChatBtn': {
+          const username = ($('telegramUser')?.value || '').trim().replace(/^@/, '');
+          if (!/^[A-Za-z0-9_]{5,32}$/.test(username)) {
+            setText('planFeedback', 'Введи корректный Telegram username: 5–32 латинских символа, цифры или подчёркивания.');
+            $('telegramUser')?.focus();
+            break;
+          }
+          const plan = makePlan();
+          if (plan) {
+            setText('planPreview', plan);
+            if (navigator.clipboard?.writeText) navigator.clipboard.writeText(plan).catch(() => {});
+          }
+          window.open('https://t.me/' + username, '_blank', 'noopener');
+          setText('planFeedback', plan ? 'Чат открыт. Приглашение скопировано, если браузер разрешил копирование.' : 'Открываем Telegram.');
+          break;
+        }
+      }
+    });
+
+    $('musicTrack')?.addEventListener('change', event => startMusic(event.target.value));
+    $('answer')?.addEventListener('keydown', event => {
+      if (event.key === 'Enter') $('solveBtn')?.click();
+    });
+    setText('modeNote', 'Выбран режим: DUO QUEUE. Можно поменять его в любой момент.');
+    setText('speech', 'Лобби открыто. Жду твоего решения.');
   };
-  card.addEventListener('click', choose);
-  const button = card.querySelector('button');
-  if (button) button.addEventListener('click', e => { e.stopPropagation(); choose(); });
- });
- // Синтезируемые мелодии: никаких внешних файлов или загрузок.
- let audio = null, musicNodes = [], musicTimer = null, musicStep = 0, musicPlaying = false;
- const tunes = {
-  lofi:[220,261.63,329.63,293.66,196,246.94,293.66,261.63],
-  game:[261.63,329.63,392,523.25,392,329.63,440,392],
-  soft:[293.66,349.23,440,392,329.63,392,493.88,440]
- };
- function stopMusic() {
-  musicPlaying = false;
-  clearInterval(musicTimer);
-  musicNodes.forEach(n => { try { n.stop(); } catch(e) {} });
-  musicNodes = [];
-  $('musicBtn').textContent = '♫';
-  $('musicStatus').textContent = 'Музыка остановлена. Можно выбрать другой трек.';
- }
- function playTone(freq, duration, type, volume, delay) {
-  const osc = audio.createOscillator(), gain = audio.createGain();
-  osc.type = type; osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.0001, audio.currentTime + delay);
-  gain.gain.exponentialRampToValueAtTime(volume, audio.currentTime + delay + 0.025);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + delay + duration);
-  osc.connect(gain); gain.connect(audio.destination);
-  osc.start(audio.currentTime + delay); osc.stop(audio.currentTime + delay + duration + .03);
-  musicNodes.push(osc);
-  osc.onended = () => { musicNodes = musicNodes.filter(x => x !== osc); };
- }
- function startMusic(kind) {
-  stopMusic();
-  if (kind === 'off') { $('musicStatus').textContent = 'Музыка выключена.'; return; }
-  try {
-   const Ctx = window.AudioContext || window.webkitAudioContext;
-   if (!Ctx) throw new Error('Audio unavailable');
-   if (!audio) audio = new Ctx();
-   if (audio.state === 'suspended') audio.resume();
-   musicPlaying = true; musicStep = 0;
-   const seq = tunes[kind] || tunes.lofi;
-   const tick = () => {
-    if (!musicPlaying) return;
-    const f = seq[musicStep % seq.length];
-    playTone(f, .48, 'sine', .035, 0);
-    if (kind === 'game' && musicStep % 2 === 0) playTone(f/2, .38, 'triangle', .018, 0);
-    if (kind === 'lofi' && musicStep % 2 === 0) playTone(f*1.5, .28, 'sine', .009, .04);
-    musicStep++;
-   };
-   tick(); musicTimer = setInterval(tick, 520);
-   $('musicBtn').textContent = 'Ⅱ';
-   $('musicStatus').textContent = 'Играет: ' + $('musicTrack').selectedOptions[0].textContent + '. Нажми кнопку ♫, чтобы остановить.';
-  } catch(e) {
-   $('musicStatus').textContent = 'Браузер не разрешил воспроизведение. Нажми выбор музыки ещё раз.';
-  }
- }
- $('musicBtn').addEventListener('click', () => {
-  const panel = $('musicPanel');
-  const opening = panel.hidden;
-  panel.hidden = !opening;
-  $('musicBtn').setAttribute('aria-expanded', String(opening));
-  if (!opening && musicPlaying) stopMusic();
- });
- $('musicTrack').addEventListener('change', () => startMusic($('musicTrack').value));
- // Совместный игровой план и Telegram.
- const planText = () => {
-  const when = $('playWhen').value;
-  if (!when) return null;
-  const date = new Date(when);
-  const whenText = new Intl.DateTimeFormat('ru-RU',{dateStyle:'full',timeStyle:'short'}).format(date);
-  const note = $('playNote').value.trim();
-  return 'Есть предложение на вечер.\\n\\n📅 Время: ' + whenText + '\\n🎮 Игра: ' + $('playGame').value + '\\n🕹️ Режим: ' + selectedMode + '\\n🌙 Формат: ' + $('playMood').value + (note ? '\\n💬 Заметка: ' + note : '') + '\\n\\nЕсли тебе подходит — залетай.';
- };
- $('makePlanBtn').addEventListener('click', () => {
-  const text = planText();
-  if (!text) { $('planFeedback').textContent = 'Выбери дату и время, и я составлю приглашение 💗'; $('playWhen').focus(); return; }
-  $('planPreview').textContent = text;
-  $('planFeedback').textContent = 'План готов! Можешь отправить его в Telegram ✨';
-  toast('ПРИГЛАШЕНИЕ СОБРАНО');
- });
- $('telegramBtn').addEventListener('click', () => {
-  const text = planText();
-  if (!text) { $('planFeedback').textContent = 'Сначала выбери дату и время 💗'; $('playWhen').focus(); return; }
-  $('planPreview').textContent = text;
-  window.open('https://t.me/share/url?url=&text=' + encodeURIComponent(text), '_blank');
-  $('planFeedback').textContent = 'Telegram открылся — выбери чат и отправь сообщение ✈️';
- });
- $('openChatBtn').addEventListener('click', async () => {
-  const username = $('telegramUser').value.trim().replace(/^@/,'');
-  if (!/^[A-Za-z0-9_]{5,32}$/.test(username)) {
-   $('planFeedback').textContent = 'Впиши корректный Telegram username: 5–32 латинских символа, цифры или подчёркивания.';
-   $('telegramUser').focus(); return;
-  }
-  const text = planText();
-  if (text) {
-   $('planPreview').textContent = text;
-   try { await navigator.clipboard.writeText(text); $('planFeedback').textContent = 'Текст скопирован — вставь его в открывшийся чат.'; }
-   catch(e) { $('planFeedback').textContent = 'Чат откроется. Если нужно, скопируй текст из блока приглашения.'; }
-  }
-  window.open('https://t.me/' + username, '_blank');
- });
-});
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
