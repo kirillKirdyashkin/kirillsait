@@ -41,4 +41,30 @@ document.addEventListener('DOMContentLoaded', () => {
    $('musicBtn').textContent='Ⅱ';
   } catch(e) { $('speech').textContent='Музыка недоступна в этом браузере, но я всё равно рад(а) тебе! 💗'; }
  });
+ // Совместный игровой план и отправка приглашения в Telegram
+ const planText = () => {
+  const when = $('playWhen').value;
+  if (!when) return null;
+  const date = new Date(when);
+  const whenText = new Intl.DateTimeFormat('ru-RU', {dateStyle:'full', timeStyle:'short'}).format(date);
+  const game = $('playGame').value;
+  const mood = $('playMood').value;
+  const note = $('playNote').value.trim();
+  return 'Привет! 💗 Давай устроим наш маленький вечер!\\n\\n📅 Когда: ' + whenText + '\\n🎮 Что делаем: ' + game + '\\n🌷 Настроение: ' + mood + (note ? '\\n💌 От меня: ' + note : '') + '\\n\\nБуду очень ждать! 🥰';
+ };
+ $('makePlanBtn').addEventListener('click', () => {
+  const text = planText();
+  if (!text) { $('planFeedback').textContent = 'Выбери дату и время, и я составлю приглашение 💗'; $('playWhen').focus(); return; }
+  $('planPreview').textContent = text;
+  $('planFeedback').textContent = 'План готов! Можешь отправить его в Telegram ✨';
+ });
+ $('telegramBtn').addEventListener('click', () => {
+  const text = planText();
+  if (!text) { $('planFeedback').textContent = 'Сначала выбери дату и время 💗'; $('playWhen').focus(); return; }
+  $('planPreview').textContent = text;
+  const shareUrl = 'https://t.me/share/url?url=&text=' + encodeURIComponent(text);
+  window.open(shareUrl, '_blank', 'noopener,noreferrer');
+  $('planFeedback').textContent = 'Telegram открылся — выбери нужный чат и отправь сообщение ✈️';
+ });
+
 });
