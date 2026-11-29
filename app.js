@@ -66,5 +66,25 @@ document.addEventListener('DOMContentLoaded', () => {
   window.open(shareUrl, '_blank', 'noopener,noreferrer');
   $('planFeedback').textContent = 'Telegram открылся — выбери нужный чат и отправь сообщение ✈️';
  });
+ $('openChatBtn').addEventListener('click', async () => {
+  const username = $('telegramUser').value.trim().replace(/^@/, '');
+  const text = planText();
+  if (!username) {
+   $('planFeedback').textContent = 'Впиши Telegram username с @, чтобы открыть нужный чат 💗';
+   $('telegramUser').focus();
+   return;
+  }
+  if (!/^[A-Za-z0-9_]{5,32}$/.test(username)) {
+   $('planFeedback').textContent = 'Проверь username: обычно это 5–32 латинских символа, цифры или подчёркивания.';
+   $('telegramUser').focus();
+   return;
+  }
+  if (text) {
+   try { await navigator.clipboard.writeText(text); $('planFeedback').textContent = 'Текст плана скопирован 💌 Вставь его в открывшийся чат.'; }
+   catch (e) { $('planFeedback').textContent = 'Чат откроется — при необходимости скопируй текст плана вручную.'; }
+   $('planPreview').textContent = text;
+  }
+  window.open('https://t.me/' + username, '_blank', 'noopener,noreferrer');
+ });
 
 });
