@@ -149,6 +149,26 @@
       }
     };
 
+    const copyText = async text => {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      field.remove();
+      return copied;
+    };
+
     // One delegated click handler keeps all controls working consistently on mobile and desktop.
     document.addEventListener('click', event => {
       const clickTarget = event.target instanceof Element ? event.target : event.target?.parentElement;
@@ -191,6 +211,22 @@
           const correct = ['тиммейт', 'шут', 'смех', 'команд', 'друз', 'поддерж'].some(word => answer.includes(word));
           setText('feedback', correct ? 'Угадал(а)! Секрет открыт 💌' : 'Подсказка: хороший союзник, пара шуток или поддержка после сложного раунда.');
           if (correct && $('secret')) $('secret').hidden = false;
+          break;
+        }
+        case 'randomModeBtn': {
+          const cards = Array.from(document.querySelectorAll('[data-mode]'));
+          if (cards.length) selectMode(cards[Math.floor(Math.random() * cards.length)]);
+          break;
+        }
+        case 'copyPlanBtn': {
+          const plan = makePlan();
+          if (plan) {
+            setText('planPreview', plan);
+            copyText(plan).then(ok => {
+              setText('planFeedback', ok ? 'Текст приглашения скопирован! Можно отправить его куда угодно ✨' : 'Не получилось скопировать автоматически. Выдели текст приглашения и скопируй вручную.');
+              toast(ok ? 'Приглашение скопировано 📋' : 'Выдели и скопируй текст вручную');
+            });
+          }
           break;
         }
         case 'complimentBtn':
