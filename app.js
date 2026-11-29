@@ -17,6 +17,7 @@
     };
 
     let selectedMode = 'DUO QUEUE';
+    let rangeShots = 5, rangeScore = 0, rangeActive = false;
     const modeInfo = {
       duo: ['DUO QUEUE', 'Вечер на двоих: выбираем игру и собираем состав.'],
       chill: ['VOICE LOUNGE', 'Без спешки: голосовой чат и свободная тема для разговора.'],
@@ -229,6 +230,16 @@
           }
           break;
         }
+
+        case 'rangeStartBtn':
+        case 'rangeResetBtn': {
+          rangeShots = 5; rangeScore = 0; rangeActive = button.id === 'rangeStartBtn';
+          setText('rangeScore', '0'); setText('rangeShots', '5');
+          setText('rangeFeedback', rangeActive ? 'Тир открыт! Выбирай кольцо мишени.' : 'Тир сброшен. Нажми «Начать», чтобы сыграть.');
+          document.querySelectorAll('[data-hit]').forEach(hit => { hit.disabled = !rangeActive; });
+          if (button.id === 'rangeStartBtn') toast('Тир начался! У тебя пять попыток 🎯');
+          break;
+        }
         case 'complimentBtn':
           setText('compliment', compliments[Math.floor(Math.random() * compliments.length)]);
           toast('Бонус обновлён ✨');
@@ -278,6 +289,25 @@
         }
       }
     });
+
+
+    document.querySelectorAll('[data-hit]').forEach(hit => {
+      hit.addEventListener('click', () => {
+        if (!rangeActive || rangeShots <= 0) return;
+        const points = Number(hit.dataset.hit);
+        rangeScore += points; rangeShots--;
+        setText('rangeScore', String(rangeScore)); setText('rangeShots', String(rangeShots));
+        if (rangeShots === 0) {
+          rangeActive = false;
+          setText('rangeFeedback', 'Серия завершена! Результат: ' + rangeScore + ' очков из 250. ' + (rangeScore >= 175 ? 'Меткость профи!' : 'Ещё одна тренировка — и будет топ!'));
+          document.querySelectorAll('[data-hit]').forEach(item => { item.disabled = true; });
+          toast('Тир завершён: ' + rangeScore + ' очков!');
+        } else {
+          setText('rangeFeedback', '+' + points + ' очков! Осталось попыток: ' + rangeShots + '.');
+        }
+      });
+    });
+    document.querySelectorAll('[data-hit]').forEach(hit => { hit.disabled = true; });
 
     $('musicTrack')?.addEventListener('change', event => startMusic(event.target.value));
     $('answer')?.addEventListener('keydown', event => {
