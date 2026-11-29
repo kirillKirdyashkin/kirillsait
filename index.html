@@ -10,7 +10,13 @@
 body[data-theme="forest"]{--accent:#8ed6a4;--accent2:#c3f1cb;--bg1:#173d35;--bg2:#071c20;--panel:#0d2925dc}
 body[data-theme="sunset"]{--accent:#ff986b;--accent2:#ffd18b;--bg1:#63304f;--bg2:#20102c;--panel:#32182fdc}
 body[data-theme="cute"]{--accent:#ff83bd;--accent2:#ffd0e8;--bg1:#572b62;--bg2:#21102f;--panel:#32183ddd}
-body[data-theme="sky"]{--accent:#8acbff;--accent2:#c7e7ff;--bg1:#214b78;--bg2:#10172f;--panel:#142747dd}\nbody[data-theme="aurora"]{--accent:#8df5d0;--accent2:#c6fff0;--bg1:#123f50;--bg2:#090f2c;--panel:#102b3ddd}\nbody[data-theme="ocean"]{--accent:#5de0e6;--accent2:#b5fbff;--bg1:#06475c;--bg2:#08152c;--panel:#092b40dd}\nbody:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}\nbody:before{opacity:.42;background-image:radial-gradient(2px 2px at 12% 22%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 78% 18%,#fff 45%,transparent 55%),radial-gradient(2px 2px at 63% 73%,var(--accent2) 45%,transparent 55%),radial-gradient(1px 1px at 31% 84%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 91% 61%,#fff 45%,transparent 55%);background-size:280px 260px;animation:twinkle 7s ease-in-out infinite alternate}\nbody:after{inset:auto -12vw -22vh auto;width:55vw;height:55vw;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 68%);opacity:.11;filter:blur(35px)}\n@keyframes twinkle{from{opacity:.18;transform:translateY(0)}to{opacity:.52;transform:translateY(-8px)}}
+body[data-theme="sky"]{--accent:#8acbff;--accent2:#c7e7ff;--bg1:#214b78;--bg2:#10172f;--panel:#142747dd}
+body[data-theme="aurora"]{--accent:#8df5d0;--accent2:#c6fff0;--bg1:#123f50;--bg2:#090f2c;--panel:#102b3ddd}
+body[data-theme="ocean"]{--accent:#5de0e6;--accent2:#b5fbff;--bg1:#06475c;--bg2:#08152c;--panel:#092b40dd}
+body:before,body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+body:before{opacity:.42;background-image:radial-gradient(2px 2px at 12% 22%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 78% 18%,#fff 45%,transparent 55%),radial-gradient(2px 2px at 63% 73%,var(--accent2) 45%,transparent 55%),radial-gradient(1px 1px at 31% 84%,#fff 45%,transparent 55%),radial-gradient(1px 1px at 91% 61%,#fff 45%,transparent 55%);background-size:280px 260px;animation:twinkle 7s ease-in-out infinite alternate}
+body:after{inset:auto -12vw -22vh auto;width:55vw;height:55vw;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 68%);opacity:.11;filter:blur(35px)}
+@keyframes twinkle{from{opacity:.18;transform:translateY(0)}to{opacity:.52;transform:translateY(-8px)}}
 button{font:inherit;cursor:pointer}header,main,section,footer{max-width:980px;margin:auto;padding:20px}
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-weight:800}.brand{letter-spacing:2px}.brand span{color:var(--accent2)}.status{font-size:12px;color:var(--accent2)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:20px auto 10px;max-width:940px;padding:0 20px}.chip{border:1px solid var(--line);background:#10091d88;color:var(--ink);border-radius:999px;padding:10px 15px;font-size:13px;font-weight:800}.chip.active{background:var(--accent);border-color:var(--accent);color:#281225;box-shadow:0 5px 22px color-mix(in srgb,var(--accent),transparent 55%)}
@@ -77,7 +83,9 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <button type="button" class="chip" data-theme-choice="forest">🌲 Лес</button>
 <button type="button" class="chip" data-theme-choice="sunset">🌅 Закат</button>
 <button type="button" class="chip" data-theme-choice="cute">🌸 Милота</button>
-<button type="button" class="chip" data-theme-choice="sky">☁️ Ночное небо</button>\n<button type="button" class="chip" data-theme-choice="aurora">🌈 Северное сияние</button>\n<button type="button" class="chip" data-theme-choice="ocean">🌊 Океан</button>
+<button type="button" class="chip" data-theme-choice="sky">☁️ Ночное небо</button>
+<button type="button" class="chip" data-theme-choice="aurora">🌈 Северное сияние</button>
+<button type="button" class="chip" data-theme-choice="ocean">🌊 Океан</button>
 </div>
 <div class="toolbar" aria-label="Кто приглашает">
 <button class="chip active" id="catBtn">🐱 Котик</button>
@@ -123,4 +131,4 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
 <footer>FRIEND CLUB · NO PRESSURE · JUST GOOD VIBES</footer>
 <div class="music-panel" id="musicPanel" hidden><label for="musicTrack">ВЫБЕРИ МУЗЫКУ</label><select id="musicTrack"><option value="off">Без музыки</option><option value="lofi">Lo-fi вечер</option><option value="game">Game night</option><option value="soft">Мягкая мелодия</option></select><p id="musicStatus">Выбери настроение — музыка запускается после нажатия кнопки.</p></div><button class="music" id="musicBtn" aria-label="Открыть настройки музыки" aria-expanded="false">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
-<script src="./app.js?v=13" defer></script></body></html>
+<script src="./app.js?v=14" defer></script></body></html>
