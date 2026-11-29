@@ -17,7 +17,8 @@
     };
 
     let selectedMode = 'DUO QUEUE';
-    let rangeShots = 5, rangeScore = 0, rangeActive = false;\n    let reactionWaiting = false, reactionReady = false, reactionStartedAt = 0, reactionTimer = null;
+    let rangeShots = 5, rangeScore = 0, rangeActive = false;
+    let reactionWaiting = false, reactionReady = false, reactionStartedAt = 0, reactionTimer = null;
     const modeInfo = {
       duo: ['DUO QUEUE', 'Вечер на двоих: выбираем игру и собираем состав.'],
       chill: ['VOICE LOUNGE', 'Без спешки: голосовой чат и свободная тема для разговора.'],
