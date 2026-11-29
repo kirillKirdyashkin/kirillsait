@@ -17,7 +17,7 @@
     };
 
     let selectedMode = 'DUO QUEUE';
-    let rangeShots = 5, rangeScore = 0, rangeActive = false;
+    let rangeShots = 5, rangeScore = 0, rangeActive = false;\n    let reactionWaiting = false, reactionReady = false, reactionStartedAt = 0, reactionTimer = null;
     const modeInfo = {
       duo: ['DUO QUEUE', 'Вечер на двоих: выбираем игру и собираем состав.'],
       chill: ['VOICE LOUNGE', 'Без спешки: голосовой чат и свободная тема для разговора.'],
@@ -231,6 +231,37 @@
           break;
         }
 
+        case 'reactionStartBtn': {
+          clearTimeout(reactionTimer);
+          reactionWaiting = true; reactionReady = false;
+          const pad = $('reactionPad');
+          if (pad) { pad.className = 'reaction-pad waiting'; pad.textContent = 'ЖДИ ЗЕЛЁНЫЙ…'; }
+          if ($('reactionHitBtn')) $('reactionHitBtn').disabled = false;
+          setText('reactionFeedback', 'Не нажимай раньше сигнала — дождись зелёного поля.');
+          reactionTimer = setTimeout(() => {
+            if (!reactionWaiting) return;
+            reactionReady = true; reactionStartedAt = performance.now();
+            if (pad) { pad.className = 'reaction-pad go'; pad.textContent = 'ЖМИ СЕЙЧАС!'; }
+            setText('reactionFeedback', 'СИГНАЛ! Жми на кнопку как можно быстрее!');
+          }, 1400 + Math.random() * 2600);
+          break;
+        }
+        case 'reactionHitBtn': {
+          const pad = $('reactionPad');
+          if (reactionWaiting && !reactionReady) {
+            clearTimeout(reactionTimer); reactionWaiting = false;
+            if (pad) { pad.className = 'reaction-pad'; pad.textContent = 'ФАЛЬСТАРТ'; }
+            setText('reactionFeedback', 'Слишком рано! Нажми «Старт» и попробуй ещё раз.');
+            button.disabled = true;
+          } else if (reactionWaiting && reactionReady) {
+            const ms = Math.round(performance.now() - reactionStartedAt);
+            reactionWaiting = false; reactionReady = false;
+            if (pad) { pad.className = 'reaction-pad'; pad.textContent = ms + ' мс'; }
+            setText('reactionFeedback', ms < 220 ? 'Молниеносно! Реакция киберспортсмена ⚡' : ms < 320 ? 'Отличная реакция! Быстрее большинства.' : ms < 450 ? 'Неплохо! Ещё немного тренировки.' : 'Есть куда ускоряться — сыграй ещё раз!');
+            button.disabled = true;
+          }
+          break;
+        }
         case 'rangeStartBtn':
         case 'rangeResetBtn': {
           rangeShots = 5; rangeScore = 0; rangeActive = button.id === 'rangeStartBtn';
