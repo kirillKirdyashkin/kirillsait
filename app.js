@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const game = $('playGame').value;
   const mood = $('playMood').value;
   const note = $('playNote').value.trim();
-  return 'Привет! 💗 Давай устроим наш маленький вечер!\\n\\n📅 Когда: ' + whenText + '\\n🎮 Что делаем: ' + game + '\\n🌷 Настроение: ' + mood + (note ? '\\n💌 От меня: ' + note : '') + '\\n\\nБуду очень ждать! 🥰';
+  return 'Привет! 💗 Давай устроим наш маленький вечер!\n\n📅 Когда: ' + whenText + '\n🎮 Что делаем: ' + game + '\n🌷 Настроение: ' + mood + (note ? '\n💌 От меня: ' + note : '') + '\n\nБуду очень ждать! 🥰';
  };
  $('makePlanBtn').addEventListener('click', () => {
   const text = planText();
