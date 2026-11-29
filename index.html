@@ -57,7 +57,8 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <label>🌷 Как проведём вечер?<select id="playMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>Уютный вечер вдвоём 🧸</option><option>Весёлый игровой вечер 🎉</option><option>Нежное виртуальное свидание 💗</option><option>Прогулка и разговоры 🌙</option></select></label>
 </div>
 <label style="display:block;margin-top:16px">💬 Твоё милое сообщение (необязательно)<textarea id="playNote" rows="2" placeholder="Например: захвати хорошее настроение, а обнимашки я обеспечу 💞" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></textarea></label>
-<div class="actions"><button class="btn yes" id="makePlanBtn">СОЗДАТЬ НАШ ПЛАН 💌</button><button class="btn no" id="telegramBtn">ОТПРАВИТЬ В TELEGRAM ✈️</button></div>
+<label style="display:block;margin-top:16px">✈️ Telegram username (необязательно)<input id="telegramUser" type="text" inputmode="text" placeholder="@username" autocomplete="off" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
+<div class="actions"><button class="btn yes" id="makePlanBtn">СОЗДАТЬ НАШ ПЛАН 💌</button><button class="btn no" id="telegramBtn">ОТПРАВИТЬ ПЛАН ✈️</button><button class="btn no" id="openChatBtn">ОТКРЫТЬ TELEGRAM ЧАТ 💬</button></div>
 <div class="feedback" id="planFeedback" aria-live="polite">Сначала выбери дату и время — я соберу красивое приглашение.</div>
 <div class="compliment" id="planPreview" aria-live="polite"></div>
 <p style="font-size:12px;color:#dfc7da">Для отправки откроется Telegram. Ты сможешь проверить текст и выбрать чат перед отправкой.</p>
@@ -66,4 +67,4 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <section><div class="eyebrow">КОМПЛИМЕНТ НА СЕГОДНЯ</div><h2>Тебе кое-что передали 🌷</h2><div class="panel"><div class="compliment" id="compliment">Ты заслуживаешь много улыбок, нежности и самых добрых слов. ♥</div><button class="btn yes" id="complimentBtn">ЕЩЁ ОДНУ МИЛОТУ ✨</button></div></section>
 <footer>СДЕЛАНО С НЕЖНОСТЬЮ · ДЛЯ ДВУХ 💗</footer>
 <button class="music" id="musicBtn" aria-label="Музыка">♫</button><div class="toast" id="toast">УРА! У НАС СВИДАНИЕ! 💗</div>
-<script src="./app.js?v=3" defer></script></body></html>
+<script src="./app.js?v=4" defer></script></body></html>
