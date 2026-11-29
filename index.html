@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#21143b"><title>DUO MODE — выбери свой вечер</title>
+<meta name="theme-color" content="#21143b"><title>FRIEND CLUB — дружеский игровой вечер</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
 :root{--accent:#ff5d91;--accent2:#ff9ebd;--ink:#fff5fa;--panel:#1b102dcc;--line:#ffffff35;--bg1:#271445;--bg2:#10091d}
@@ -71,7 +71,7 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:25px}.mascot-wrap{min-height:260px;order:-1}.mini-grid{grid-template-columns:1fr}header{padding:18px 20px}.status{max-width:120px;text-align:right}}
 </style></head>
 <body data-theme="neon">
-<header><div class="brand">LOVE<span>CLUB</span> 💗</div><div class="status" id="status">ОДНО СООБЩЕНИЕ ДЛЯ ТЕБЯ</div></header>
+<header><div class="brand">FRIEND<span>CLUB</span> 🌟</div><div class="status" id="status">ЕСТЬ ИДЕЯ ДЛЯ ДРУЖЕСКОГО ВЕЧЕРА</div></header>
 <div class="toolbar" aria-label="Выбор темы">
 <button type="button" class="chip active" data-theme-choice="neon">🌌 Неон</button>
 <button type="button" class="chip" data-theme-choice="forest">🌲 Лес</button>
@@ -85,42 +85,42 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 </div>
 <main><div class="hero">
 <div>
-<div class="eyebrow">DUO INVITE / PRIVATE LOBBY</div>
-<h1>Есть идея.<br><span>Ты в деле?</span></h1>
-<p class="lead" id="inviteText">Предлагаю на время выключить лишний шум и провести вечер в хорошей компании. Можно зайти в игру, устроить мини-соревнование или просто зависнуть в голосовом. Выбирай формат — подстроимся.</p>
-<div class="actions"><button class="btn yes" id="acceptBtn">Я В ИГРЕ ↗</button><button class="btn no" id="noBtn">НЕ СЕГОДНЯ</button></div>
-<p style="font-size:12px;color:#dfc7da">Без обязательств и неловких речей. Просто хороший вечер, если тебе подходит.</p>
+<div class="eyebrow">FRIEND INVITE / OPEN LOBBY</div>
+<h1>Есть идея.<br><span>Залетаешь?</span></h1>
+<p class="lead" id="inviteText">Давай устроим классный вечер без планов и лишней серьёзности! Можно поиграть, устроить смешное соревнование или просто поболтать в голосовом. Никаких намёков — просто дружеский движ.</p>
+<div class="actions"><button class="btn yes" id="acceptBtn">ДАВАЙ, ЗАЛЕТАЮ ↗</button><button class="btn no" id="noBtn">МОЖЕТ, В ДРУГОЙ РАЗ</button></div>
+<p style="font-size:12px;color:#dfc7da">Без давления и неловкости. Просто друзья, игры и хорошее настроение.</p>
 </div>
-<div class="panel mascot-wrap"><div class="heart">✦</div><div class="mascot"><div class="character cat3d" id="mascot"><div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-brow left"></div><div class="char-brow right"></div><div class="char-eyes"><i class="char-eye"></i><i class="char-eye"></i></div><div class="char-cheek left"></div><div class="char-cheek right"></div><div class="char-whiskers left"></div><div class="char-whiskers right"></div><div class="char-muzzle"></div><div class="char-mouth"></div><div class="char-nose"></div><div class="char-body"></div><div class="char-heart">♥</div></div></div><div class="speech" id="speech">Лобби открыто. Жду твоего решения.</div></div>
+<div class="panel mascot-wrap"><div class="heart">✦</div><div class="mascot"><div class="character cat3d" id="mascot"><div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-brow left"></div><div class="char-brow right"></div><div class="char-eyes"><i class="char-eye"></i><i class="char-eye"></i></div><div class="char-cheek left"></div><div class="char-cheek right"></div><div class="char-whiskers left"></div><div class="char-whiskers right"></div><div class="char-muzzle"></div><div class="char-mouth"></div><div class="char-nose"></div><div class="char-body"></div><div class="char-heart">♥</div></div></div><div class="speech" id="speech">Дружеское лобби открыто!</div></div>
 </div></main>
-<section id="miniModes"><div class="eyebrow">SELECT YOUR MODE / 01</div><h2>Выбери режим на вечер</h2><p class="lead">Не обязательно решать всё заранее. Выбери стартовую точку — детали можно поменять.</p><div class="mini-grid">
+<section id="miniModes"><div class="eyebrow">SELECT YOUR MODE / 01</div><h2>Выбери, чем займёмся</h2><p class="lead">Выбирай любой вариант — это просто идея, всё можно поменять.</p><div class="mini-grid">
 <div class="mini mode-card selected" data-mode="duo"><div class="emoji">🎯</div><b>DUO QUEUE</b><p>Заходим вдвоём, играем на результат. Проигравший выбирает следующий режим.</p><button type="button">Выбрать режим</button></div>
 <div class="mini mode-card" data-mode="chill"><div class="emoji">🎧</div><b>VOICE LOUNGE</b><p>Голосовой чат, музыка на фоне и разговоры без таймера.</p><button type="button">Выбрать режим</button></div>
 <div class="mini mode-card" data-mode="challenge"><div class="emoji">⚡</div><b>CHALLENGE</b><p>Три коротких раунда с небольшими заданиями друг для друга.</p><button type="button">Выбрать режим</button></div>
 <div class="mini mode-card" data-mode="mystery"><div class="emoji">🎲</div><b>RANDOM NIGHT</b><p>Пусть случайный выбор решит, во что играть и чем заняться.</p><button type="button">Выбрать режим</button></div>
 </div><div class="mode-note" id="modeNote">Выбран режим: DUO QUEUE. Можно поменять его в любой момент.</div></section>
 <section><div class="eyebrow">EVENING LOADOUT / 02</div><h2>Что берём с собой</h2><div class="mini-grid">
-<div class="mini"><div class="emoji">🍓</div><b>Вкусняшки</b><p>Выберем что-нибудь вкусное и поделимся самым последним кусочком.</p></div>
+<div class="mini"><div class="emoji">🍓</div><b>Перекус</b><p>Захватим что-нибудь вкусное и устроим перерыв между раундами.</p></div>
 <div class="mini"><div class="emoji">🎮</div><b>Игры и смех</b><p>Можно сыграть в PUBG или устроить свой маленький игровой вечер.</p></div>
-<div class="mini"><div class="emoji">🧸</div><b>Уютное время</b><p>Никакой спешки — только разговоры, улыбки и приятная компания.</p></div>
+<div class="mini"><div class="emoji">🧸</div><b>Своя атмосфера</b><p>Без спешки: мемы, разговоры и хорошая компания.</p></div>
 </div></section>
-<section id="datePlan"><div class="eyebrow">SESSION SETUP / 03</div><h2>Настроим совместную сессию</h2><div class="panel">
-<p class="lead">Укажи время старта, игру и формат. Сформируем короткое приглашение, которое можно отправить в один клик.</p>
+<section id="datePlan"><div class="eyebrow">SESSION SETUP / 03</div><h2>Соберём план на дружеский вечер</h2><div class="panel">
+<p class="lead">Можно указать время и игру, а можно просто собрать приглашение прямо сейчас. Отправь его другу или подруге.</p>
 <div class="mini-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
 <label>📅 День и время<input id="playWhen" type="datetime-local" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
 <label>🎮 Во что играем?<select id="playGame" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>PUBG</option><option>Minecraft</option><option>Roblox</option><option>Другая игра</option><option>Пока просто поболтаем</option></select></label>
 <label>🗺️ Карта PUBG<select id="playMap" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>Эрангель</option><option>Мирамар</option><option>Санок</option><option>Викенди</option><option>Ливик</option><option>Таэго</option><option>Дестон</option><option>Рондо</option><option>Каракин</option><option>Парамо</option><option>Случайная карта</option></select></label>
-<label>🌷 Как проведём вечер?<select id="playMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>Уютный вечер вдвоём 🧸</option><option>Весёлый игровой вечер 🎉</option><option>Нежное виртуальное свидание 💗</option><option>Прогулка и разговоры 🌙</option></select></label>
+<label>🌟 Какой будет вайб?<select id="playMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>Спокойно поиграть и поболтать 🧸</option><option>Весёлый игровой вечер 🎉</option><option>Мини-соревнование и челленджи ⚡</option><option>Мемы, музыка и разговоры 🌙</option></select></label>
 </div>
 <label style="display:block;margin-top:16px">💬 Сообщение или заметка (необязательно)<textarea id="playNote" rows="2" placeholder="Например: буду онлайн за 10 минут до старта." style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></textarea></label>
-<label style="display:block;margin-top:16px">✈️ Твой Telegram username — куда ей написать (необязательно)<input id="telegramUser" type="text" inputmode="text" placeholder="@твой_username" autocomplete="off" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
-<div class="actions"><button class="btn yes" id="makePlanBtn">СОБРАТЬ ПРИГЛАШЕНИЕ ↗</button><button class="btn no" id="telegramBtn">ПОДЕЛИТЬСЯ ✈️</button><button class="btn no" id="openChatBtn">ОТКРЫТЬ МОЙ TELEGRAM</button></div>
-<div class="feedback" id="planFeedback" aria-live="polite">Сначала выбери дату и время — я соберу красивое приглашение.</div>
+<label style="display:block;margin-top:16px">✈️ Твой Telegram username — куда отправить приглашение (необязательно)<input id="telegramUser" type="text" inputmode="text" placeholder="@твой_username" autocomplete="off" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
+<div class="actions"><button class="btn yes" id="makePlanBtn">СОБРАТЬ ПРИГЛАШЕНИЕ ↗</button><button class="btn no" id="telegramBtn">ОТПРАВИТЬ ДРУГУ В TELEGRAM ✈️</button><button class="btn no" id="openChatBtn">ОТКРЫТЬ TELEGRAM</button></div>
+<div class="feedback" id="planFeedback" aria-live="polite">Можно собрать приглашение без даты — время необязательно.</div>
 <div class="compliment" id="planPreview" aria-live="polite"></div>
 <p style="font-size:12px;color:#dfc7da">Для отправки откроется Telegram. Ты сможешь проверить текст и выбрать чат перед отправкой.</p>
 </div></section>
 <section><div class="eyebrow">SIDE QUEST / 04</div><h2>Разминка перед стартом</h2><div class="panel"><div class="question">Что из этого быстрее всего спасает неудачный матч?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" id="solveBtn">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Верно. Иногда хороший тиммейт и пара шуток полезнее любого буста. Раунд засчитан.</div></div></section>
 <section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
-<footer>DUO MODE · NO PRESSURE · JUST GOOD COMPANY</footer>
+<footer>FRIEND CLUB · NO PRESSURE · JUST GOOD VIBES</footer>
 <div class="music-panel" id="musicPanel" hidden><label for="musicTrack">ВЫБЕРИ МУЗЫКУ</label><select id="musicTrack"><option value="off">Без музыки</option><option value="lofi">Lo-fi вечер</option><option value="game">Game night</option><option value="soft">Мягкая мелодия</option></select><p id="musicStatus">Выбери настроение — музыка запускается после нажатия кнопки.</p></div><button class="music" id="musicBtn" aria-label="Открыть настройки музыки" aria-expanded="false">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
-<script src="./app.js?v=9" defer></script></body></html>
+<script src="./app.js?v=10" defer></script></body></html>
