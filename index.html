@@ -49,6 +49,19 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <div class="mini"><div class="emoji">🎮</div><b>Игры и смех</b><p>Можно сыграть в PUBG или устроить свой маленький игровой вечер.</p></div>
 <div class="mini"><div class="emoji">🧸</div><b>Уютное время</b><p>Никакой спешки — только разговоры, улыбки и приятная компания.</p></div>
 </div></section>
+<section id="datePlan"><div class="eyebrow">НАШЕ МАЛЕНЬКОЕ ПЛАНИРОВАНИЕ</div><h2>Когда устроим наше приключение? 🗓️</h2><div class="panel">
+<p class="lead">Выбери удобное время, игру и настроение — пусть наш вечер начнётся с маленького плана 💗</p>
+<div class="mini-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
+<label>📅 День и время<input id="playWhen" type="datetime-local" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
+<label>🎮 Во что играем?<select id="playGame" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>PUBG</option><option>Minecraft</option><option>Roblox</option><option>Другая игра</option><option>Пока просто поболтаем</option></select></label>
+<label>🌷 Как проведём вечер?<select id="playMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>Уютный вечер вдвоём 🧸</option><option>Весёлый игровой вечер 🎉</option><option>Нежное виртуальное свидание 💗</option><option>Прогулка и разговоры 🌙</option></select></label>
+</div>
+<label style="display:block;margin-top:16px">💬 Твоё милое сообщение (необязательно)<textarea id="playNote" rows="2" placeholder="Например: захвати хорошее настроение, а обнимашки я обеспечу 💞" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></textarea></label>
+<div class="actions"><button class="btn yes" id="makePlanBtn">СОЗДАТЬ НАШ ПЛАН 💌</button><button class="btn no" id="telegramBtn">ОТПРАВИТЬ В TELEGRAM ✈️</button></div>
+<div class="feedback" id="planFeedback" aria-live="polite">Сначала выбери дату и время — я соберу красивое приглашение.</div>
+<div class="compliment" id="planPreview" aria-live="polite"></div>
+<p style="font-size:12px;color:#dfc7da">Для отправки откроется Telegram. Ты сможешь проверить текст и выбрать чат перед отправкой.</p>
+</div></section>
 <section><div class="eyebrow">СЕКРЕТНОЕ ПИСЬМО</div><h2>Разгадаешь мою загадку? 💌</h2><div class="panel"><div class="question">Что становится больше, когда им делятся, и делает обычный день особенным?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" id="solveBtn">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Правильно — тепло и любовь! А ещё я хочу делиться ими именно с тобой. Ты очень-очень особенный человек. 💗</div></div></section>
 <section><div class="eyebrow">КОМПЛИМЕНТ НА СЕГОДНЯ</div><h2>Тебе кое-что передали 🌷</h2><div class="panel"><div class="compliment" id="compliment">Ты заслуживаешь много улыбок, нежности и самых добрых слов. ♥</div><button class="btn yes" id="complimentBtn">ЕЩЁ ОДНУ МИЛОТУ ✨</button></div></section>
 <footer>СДЕЛАНО С НЕЖНОСТЬЮ · ДЛЯ ДВУХ 💗</footer>
