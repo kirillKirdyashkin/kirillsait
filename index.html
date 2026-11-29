@@ -29,6 +29,22 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
 .dog3d .char-muzzle{background:radial-gradient(circle at 35% 20%,#fff8e9,#e7c39d 70%,#b88868)}
 .dog3d .char-body{background:linear-gradient(130deg,#ffe3bd,#c48b5c 55%,#68422f)}
 .dog3d .char-face{letter-spacing:10px}
+.char-eyes{position:absolute;left:0;right:0;top:57px;display:flex;justify-content:center;gap:35px;z-index:3}
+.char-eye{width:13px;height:17px;border-radius:50%;background:#291321;position:relative;box-shadow:inset 2px 2px 2px #fff8}
+.char-eye:after{content:"";position:absolute;width:4px;height:5px;border-radius:50%;background:#fff;top:3px;left:3px}
+.char-brow{position:absolute;top:47px;width:19px;height:6px;border-top:3px solid #6f3948;border-radius:50%;z-index:3}
+.char-brow.left{left:42px;transform:rotate(-12deg)}.char-brow.right{right:42px;transform:rotate(12deg)}
+.char-mouth{position:absolute;top:103px;left:69px;width:19px;height:10px;border-bottom:3px solid #743448;border-radius:0 0 50% 50%;z-index:4}
+.char-cheek{position:absolute;top:83px;width:19px;height:9px;border-radius:50%;background:#f58c9d88;filter:blur(2px);z-index:2}
+.char-cheek.left{left:29px}.char-cheek.right{right:29px}
+.char-whiskers{position:absolute;top:89px;width:28px;height:20px;border-top:1px solid #ffe6d8aa;border-bottom:1px solid #ffe6d8aa;z-index:4}
+.char-whiskers.left{left:7px;transform:rotate(9deg)}.char-whiskers.right{right:7px;transform:rotate(-9deg)}
+.dog3d .char-whiskers{display:none}.dog3d .char-mouth{top:105px;border:0;width:16px;height:9px;background:#573044;border-radius:40% 40% 55% 55%}
+.dog3d .char-mouth:after{content:"";display:block;width:8px;height:6px;background:#f18a9a;border-radius:0 0 50% 50%;margin:6px auto 0}
+.music-panel{position:fixed;right:18px;bottom:80px;z-index:20;width:min(280px,calc(100vw - 36px));padding:14px;background:var(--panel);border:1px solid var(--accent);border-radius:18px;box-shadow:0 14px 40px #0006}
+.music-panel[hidden]{display:none}.music-panel label{display:block;font-size:12px;font-weight:800;color:var(--accent2);margin-bottom:8px}
+.music-panel select{width:100%;padding:10px;border-radius:10px;background:#2b1a3b;color:white;border:1px solid var(--accent);font:inherit}
+.music-panel p{font-size:11px;line-height:1.5;color:#e7d5e4;margin:9px 0 0}
 .hero h1 span{display:inline-block}
 .chip,.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
 .chip:hover,.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
@@ -70,7 +86,7 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <div class="actions"><button class="btn yes" id="acceptBtn">Я В ИГРЕ ↗</button><button class="btn no" id="noBtn">НЕ СЕГОДНЯ</button></div>
 <p style="font-size:12px;color:#dfc7da">Без обязательств и неловких речей. Просто хороший вечер, если тебе подходит.</p>
 </div>
-<div class="panel mascot-wrap"><div class="heart">✦</div><div class="mascot"><div class="character cat3d" id="mascot"><div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-face">•　•</div><div class="char-muzzle"></div><div class="char-nose"></div><div class="char-body"></div><div class="char-heart">♥</div></div></div><div class="speech" id="speech">Лобби открыто. Жду твоего решения.</div></div>
+<div class="panel mascot-wrap"><div class="heart">✦</div><div class="mascot"><div class="character cat3d" id="mascot"><div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-brow left"></div><div class="char-brow right"></div><div class="char-eyes"><i class="char-eye"></i><i class="char-eye"></i></div><div class="char-cheek left"></div><div class="char-cheek right"></div><div class="char-whiskers left"></div><div class="char-whiskers right"></div><div class="char-muzzle"></div><div class="char-mouth"></div><div class="char-nose"></div><div class="char-body"></div><div class="char-heart">♥</div></div></div><div class="speech" id="speech">Лобби открыто. Жду твоего решения.</div></div>
 </div></main>
 <section id="miniModes"><div class="eyebrow">SELECT YOUR MODE / 01</div><h2>Выбери режим на вечер</h2><p class="lead">Не обязательно решать всё заранее. Выбери стартовую точку — детали можно поменять.</p><div class="mini-grid">
 <div class="mini mode-card selected" data-mode="duo"><div class="emoji">🎯</div><b>DUO QUEUE</b><p>Заходим вдвоём, играем на результат. Проигравший выбирает следующий режим.</p><button type="button">Выбрать режим</button></div>
@@ -100,5 +116,5 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <section><div class="eyebrow">SIDE QUEST / 04</div><h2>Разминка перед стартом</h2><div class="panel"><div class="question">Что из этого быстрее всего спасает неудачный матч?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" id="solveBtn">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Верно. Иногда хороший тиммейт и пара шуток полезнее любого буста. Раунд засчитан.</div></div></section>
 <section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
 <footer>DUO MODE · NO PRESSURE · JUST GOOD COMPANY</footer>
-<button class="music" id="musicBtn" aria-label="Музыка">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
-<script src="./app.js?v=5" defer></script></body></html>
+<div class="music-panel" id="musicPanel" hidden><label for="musicTrack">ВЫБЕРИ МУЗЫКУ</label><select id="musicTrack"><option value="off">Без музыки</option><option value="lofi">Lo-fi вечер</option><option value="game">Game night</option><option value="soft">Мягкая мелодия</option></select><p id="musicStatus">Выбери настроение — музыка запускается после нажатия кнопки.</p></div><button class="music" id="musicBtn" aria-label="Открыть настройки музыки" aria-expanded="false">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
+<script src="./app.js?v=6" defer></script></body></html>
