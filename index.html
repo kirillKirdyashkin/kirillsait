@@ -92,6 +92,20 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 /* Reaction mini-game */
 .reaction-pad{min-height:145px;border:2px solid var(--line);border-radius:20px;display:grid;place-items:center;margin:16px 0;background:#26364b;color:white;font-size:clamp(24px,5vw,38px);font-weight:900;letter-spacing:2px;transition:background .12s}
 .reaction-pad.waiting{background:#9b343d}.reaction-pad.go{background:#16834d;box-shadow:0 0 28px #20d87966}
+
+/* Interactive darts board */
+.darts-layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(180px,.8fr);gap:22px;align-items:center}
+.dart-board{width:min(310px,78vw);aspect-ratio:1;border-radius:50%;margin:12px auto;position:relative;cursor:crosshair;touch-action:manipulation;border:8px solid #d6c5a0;box-shadow:0 12px 30px #0007,inset 0 0 0 3px #222;background:repeating-conic-gradient(#202326 0deg 9deg,#f1e8d4 9deg 18deg);overflow:hidden}
+.dart-board:before{content:"";position:absolute;inset:4%;border:5px solid #c63e3e;border-radius:50%;pointer-events:none}
+.dart-board:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -9deg,transparent 0deg 17.7deg,#111 17.7deg 18deg);pointer-events:none}
+.dart-ring{position:absolute;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.dart-ring.triple{width:62%;height:62%;border:10px solid #b83232;box-shadow:inset 0 0 0 3px #e9d8bd}
+.dart-ring.double{width:94%;height:94%;border:10px solid #b83232}
+.dart-bull{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.outer-bull{width:20%;height:20%;background:#26935d;border:4px solid #111}
+.inner-bull{width:8%;height:8%;background:#d83e3e;border:2px solid #111}
+.dart-numbers{position:absolute;z-index:2;inset:0;display:grid;place-items:start center;padding-top:1%;font-size:0;color:transparent;pointer-events:none}
+@media(max-width:700px){.darts-layout{grid-template-columns:1fr}.dart-board{width:min(280px,76vw)}}
 </style></head>
 <body data-theme="neon">
 <header><div class="brand">FRIEND<span>CLUB</span> 🌟</div><div class="status" id="status">ЕСТЬ ИДЕЯ ДЛЯ ДРУЖЕСКОГО ВЕЧЕРА</div></header>
@@ -137,6 +151,12 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <button type="button" class="btn no" id="rangeResetBtn">СБРОСИТЬ</button></div></div></div></section>
 
 
+
+<section id="dartsGame"><div class="eyebrow">DARTS / MINI GAME</div><h2>Дартс 🎯</h2>
+<div class="panel"><p class="lead">Три дротика за раунд. Попади в сектора мишени: двойные и тройные кольца умножают очки, центр даёт 50!</p>
+<div class="darts-layout"><div class="dart-board" id="dartBoard" role="button" tabindex="0" aria-label="Дартс. Нажми на мишень, чтобы бросить дротик"><div class="dart-numbers" aria-hidden="true">20 · 1 · 18 · 4 · 13 · 6 · 10 · 15 · 2 · 17 · 3 · 19 · 7 · 16 · 8 · 11 · 14 · 9 · 12 · 5</div><div class="dart-ring triple"></div><div class="dart-ring double"></div><div class="dart-bull outer-bull"></div><div class="dart-bull inner-bull"></div></div>
+<div class="darts-info"><div class="range-stats"><div class="range-stat"><span>ОЧКИ</span><strong id="dartsScore">0</strong></div><div class="range-stat"><span>ДРОТИКИ</span><strong id="dartsLeft">3</strong></div></div><p class="range-hint" id="dartsFeedback" aria-live="polite">Нажми на мишень, чтобы бросить первый дротик.</p><div id="dartsLog" class="range-hint">Попадания появятся здесь.</div><button type="button" class="btn yes" id="dartsResetBtn">НОВЫЙ РАУНД ↻</button></div></div></div></section>
+
 <section id="reactionGame"><div class="eyebrow">REACTION TEST / MINI GAME</div><h2>Проверь реакцию ⚡</h2>
 <div class="panel"><p class="lead">Нажми «Старт» и жди зелёный сигнал. Как только поле станет зелёным — жми по нему как можно быстрее!</p>
 <div class="reaction-pad" id="reactionPad" aria-live="polite">ГОТОВ?</div>
@@ -167,4 +187,4 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
 <footer>FRIEND CLUB · NO PRESSURE · JUST GOOD VIBES</footer>
 <div class="music-panel" id="musicPanel" hidden><label for="musicTrack">ВЫБЕРИ МУЗЫКУ</label><select id="musicTrack"><option value="off">Без музыки</option><option value="lofi">Lo-fi вечер</option><option value="game">Game night</option><option value="soft">Мягкая мелодия</option></select><p id="musicStatus">Выбери настроение — музыка запускается после нажатия кнопки.</p></div><button class="music" id="musicBtn" aria-label="Открыть настройки музыки" aria-expanded="false">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
-<script src="./app.js?v=16" defer></script></body></html>
+<script src="./app.js?v=17" defer></script></body></html>
