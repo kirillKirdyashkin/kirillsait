@@ -75,6 +75,19 @@ section{padding-top:30px;padding-bottom:30px}h2{font-size:clamp(25px,4vw,36px);m
 footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast{position:fixed;left:50%;bottom:85px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--accent2);color:#271225;border-radius:999px;padding:13px 20px;font-weight:900;transition:.3s;text-align:center;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes bob{50%{transform:translateY(-13px) rotate(3deg)}}@keyframes beat{50%{transform:scale(1.2)}}
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:25px}.mascot-wrap{min-height:260px;order:-1}.mini-grid{grid-template-columns:1fr}header{padding:18px 20px}.status{max-width:120px;text-align:right}}
+
+/* Mini-game: friendly target range */
+.range-game{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr);gap:20px;align-items:center}
+.target-board{width:min(270px,75vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;display:grid;place-items:center;background:radial-gradient(circle,#f9f2e8 0 12%,#e45c63 12.5% 25%,#f9f2e8 25.5% 38%,#e45c63 38.5% 51%,#f9f2e8 51.5% 64%,#26364b 64.5% 78%,#e7edf4 78.5%);box-shadow:inset 0 0 0 7px #ffffff55,0 15px 35px #0005}
+.target-hit{position:absolute;border:0;border-radius:50%;background:transparent;color:transparent;cursor:pointer;z-index:2}
+.target-hit:focus-visible{outline:3px solid var(--accent2)}
+.target-hit.outer{inset:0}.target-hit.middle{inset:25%}.target-hit.inner{inset:42%}
+.range-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.range-stat{padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff0b}
+.range-stat strong{display:block;font-size:26px;color:var(--accent2)}
+.range-hint{font-size:13px;color:#e7d5e4;line-height:1.6}
+@media(max-width:700px){.range-game{grid-template-columns:1fr}.target-board{width:min(245px,72vw)}}
+
 </style></head>
 <body data-theme="neon">
 <header><div class="brand">FRIEND<span>CLUB</span> 🌟</div><div class="status" id="status">ЕСТЬ ИДЕЯ ДЛЯ ДРУЖЕСКОГО ВЕЧЕРА</div></header>
@@ -107,6 +120,18 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <div class="mini mode-card" data-mode="challenge"><div class="emoji">⚡</div><b>CHALLENGE</b><p>Три коротких раунда с небольшими заданиями друг для друга.</p><button type="button">Выбрать режим</button></div>
 <div class="mini mode-card" data-mode="mystery"><div class="emoji">🎲</div><b>RANDOM NIGHT</b><p>Пусть случайный выбор решит, во что играть и чем заняться.</p><button type="button">Выбрать режим</button></div>
 </div><div class="mode-note" id="modeNote">Выбран режим: DUO QUEUE. Можно поменять его в любой момент.</div><div class="actions"><button type="button" class="btn no" id="randomModeBtn">🎲 ВЫБРАТЬ СЛУЧАЙНО</button></div></section>
+
+<section id="targetRange"><div class="eyebrow">AIM TRAINING / MINI GAME</div><h2>Тир: проверь меткость 🎯</h2>
+<div class="panel"><p class="lead">Пять попыток — выбери зону мишени. Центр даёт больше очков. Это мини-игра на реакцию и точность, без настоящего оружия.</p>
+<div class="range-game"><div class="target-board" role="group" aria-label="Мишень для тренировки меткости">
+<button type="button" class="target-hit outer" data-hit="10" aria-label="Внешнее кольцо — 10 очков"></button>
+<button type="button" class="target-hit middle" data-hit="25" aria-label="Среднее кольцо — 25 очков"></button>
+<button type="button" class="target-hit inner" data-hit="50" aria-label="Яблочко — 50 очков"></button>
+</div><div><div class="range-stats"><div class="range-stat"><span>Очки</span><strong id="rangeScore">0</strong></div><div class="range-stat"><span>Попытки</span><strong id="rangeShots">5</strong></div></div>
+<p class="range-hint" id="rangeFeedback" aria-live="polite">Нажми «Начать», затем целься в центр мишени.</p>
+<button type="button" class="btn yes" id="rangeStartBtn">НАЧАТЬ ТИР 🎯</button>
+<button type="button" class="btn no" id="rangeResetBtn">СБРОСИТЬ</button></div></div></div></section>
+
 <section><div class="eyebrow">EVENING LOADOUT / 02</div><h2>Что берём с собой</h2><div class="mini-grid">
 <div class="mini"><div class="emoji">🍓</div><b>Перекус</b><p>Захватим что-нибудь вкусное и устроим перерыв между раундами.</p></div>
 <div class="mini"><div class="emoji">🎮</div><b>Игры и смех</b><p>Можно сыграть в PUBG или устроить свой маленький игровой вечер.</p></div>
