@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#21143b"><title>Только ты и я 💗</title>
+<meta name="theme-color" content="#21143b"><title>DUO MODE — выбери свой вечер</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap');
 :root{--accent:#ff5d91;--accent2:#ff9ebd;--ink:#fff5fa;--panel:#1b102dcc;--line:#ffffff35;--bg1:#271445;--bg2:#10091d}
@@ -14,7 +14,35 @@ body[data-theme="sky"]{--accent:#8acbff;--accent2:#c7e7ff;--bg1:#214b78;--bg2:#1
 button{font:inherit;cursor:pointer}header,main,section,footer{max-width:980px;margin:auto;padding:20px}
 header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-weight:800}.brand{letter-spacing:2px}.brand span{color:var(--accent2)}.status{font-size:12px;color:var(--accent2)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:20px auto 10px;max-width:940px;padding:0 20px}.chip{border:1px solid var(--line);background:#10091d88;color:var(--ink);border-radius:999px;padding:10px 15px;font-size:13px;font-weight:800}.chip.active{background:var(--accent);border-color:var(--accent);color:#281225;box-shadow:0 5px 22px color-mix(in srgb,var(--accent),transparent 55%)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;padding-top:35px;padding-bottom:45px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent2);font-weight:800}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.08;margin:14px 0}.hero h1 span{color:var(--accent2)}.lead{line-height:1.8;color:#f1dce9;font-size:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 60px #0003}.mascot-wrap{display:grid;place-items:center;min-height:310px;position:relative}.mascot{font-size:clamp(125px,24vw,205px);filter:drop-shadow(0 16px 25px #0005);animation:bob 3s ease-in-out infinite;line-height:1}.heart{position:absolute;font-size:54px;top:24px;right:18%;animation:beat 1.2s infinite}.speech{position:absolute;bottom:15px;background:var(--panel);border:1px solid var(--accent);padding:12px 17px;border-radius:18px;font-weight:800;text-align:center;max-width:90%}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center;padding-top:35px;padding-bottom:45px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent2);font-weight:800}.hero h1{font-size:clamp(38px,6vw,65px);line-height:1.08;margin:14px 0}.hero h1 span{color:var(--accent2)}.lead{line-height:1.8;color:#f1dce9;font-size:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 60px #0003}.mascot-wrap{display:grid;place-items:center;min-height:310px;position:relative}.mascot{width:220px;height:230px;display:grid;place-items:center;perspective:700px;animation:bob 3.4s ease-in-out infinite;filter:drop-shadow(0 24px 22px #0006)}
+.character{position:relative;width:158px;height:170px;transform-style:preserve-3d;transform:rotateY(-13deg) rotateX(5deg)}
+.char-head{position:absolute;width:136px;height:124px;left:11px;top:24px;border-radius:48% 48% 43% 43%;background:radial-gradient(circle at 34% 23%,#fff5dc 0 7%,transparent 24%),radial-gradient(circle at 34% 28%,#ffc58d,#e77a69 55%,#8d3f5b 100%);box-shadow:inset -13px -15px 20px #57233c88,inset 8px 8px 15px #fff8,12px 18px 22px #09051599;transform:translateZ(22px)}
+.char-ear{position:absolute;top:3px;width:53px;height:68px;background:linear-gradient(135deg,#ffd3b1,#b84f68);border-radius:80% 18% 55% 25%;box-shadow:inset -8px -8px 10px #702c4b77,4px 8px 10px #09051555;z-index:-1}
+.char-ear.left{left:10px;transform:rotate(-25deg) rotateY(-12deg)}.char-ear.right{right:7px;transform:scaleX(-1) rotate(-25deg)}
+.char-face{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:31px;letter-spacing:13px;padding-left:13px;filter:drop-shadow(0 2px 2px #4c1b2b)}
+.char-muzzle{position:absolute;left:43px;top:82px;width:50px;height:29px;border-radius:50%;background:radial-gradient(circle at 35% 20%,#fff5e7,#f3b9a4 70%,#bd7180);box-shadow:inset 0 -5px 7px #a84c6377}
+.char-nose{position:absolute;left:63px;top:88px;width:12px;height:8px;border-radius:50% 50% 60% 60%;background:#78364c;z-index:2}
+.char-body{position:absolute;left:29px;top:119px;width:101px;height:57px;border-radius:48% 48% 28% 28%;background:linear-gradient(130deg,#ffe4d3,#df8b91 55%,#773d69);box-shadow:inset -12px -8px 13px #50204488,8px 13px 15px #09051588;transform:translateZ(6px)}
+.char-heart{position:absolute;z-index:4;left:66px;top:119px;font-size:31px;filter:drop-shadow(0 4px 5px #24051d88);transform:translateZ(35px)}
+.dog3d .char-ear{height:83px;width:43px;top:28px;border-radius:55% 45% 60% 40%;background:linear-gradient(130deg,#bd805e,#70422f)}
+.dog3d .char-head{background:radial-gradient(circle at 34% 23%,#fff0d6 0 7%,transparent 24%),radial-gradient(circle at 34% 28%,#f2c18b,#b9784d 58%,#69402f)}
+.dog3d .char-muzzle{background:radial-gradient(circle at 35% 20%,#fff8e9,#e7c39d 70%,#b88868)}
+.dog3d .char-body{background:linear-gradient(130deg,#ffe3bd,#c48b5c 55%,#68422f)}
+.dog3d .char-face{letter-spacing:10px}
+.hero h1 span{display:inline-block}
+.chip,.btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.chip:hover,.btn:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.chip{border-radius:13px 13px 13px 4px;background:linear-gradient(145deg,#ffffff17,#10091d99);box-shadow:inset 0 1px #ffffff20,0 6px 16px #0002}
+.chip.active{border-radius:4px 13px 4px 13px;transform:translateY(-2px)}
+.btn{border-radius:12px 12px 12px 3px;padding:14px 19px;letter-spacing:.4px;text-transform:uppercase}
+.yes{background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 6px 0 color-mix(in srgb,var(--accent),#000 38%),0 12px 25px #0003}
+.yes:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--accent),#000 38%)}
+.no{border:1px solid #ffffff55;background:linear-gradient(145deg,#ffffff18,#ffffff06);box-shadow:inset 0 1px #ffffff20}
+.mode-card{cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.mode-card.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent),transparent 55%),0 15px 35px #0004;transform:translateY(-4px)}
+.mode-card button{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--ink);background:#ffffff12;font-weight:800}
+.mode-note{font-size:13px;color:var(--accent2);min-height:22px;margin-top:12px}
+.heart{position:absolute;font-size:54px;top:24px;right:18%;animation:beat 1.2s infinite}.speech{position:absolute;bottom:15px;background:var(--panel);border:1px solid var(--accent);padding:12px 17px;border-radius:18px;font-weight:800;text-align:center;max-width:90%}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:999px;padding:14px 20px;font-weight:800}.yes{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#291225;box-shadow:0 8px 25px #0003}.no{background:#ffffff12;border:1px solid var(--line);color:white}
 section{padding-top:30px;padding-bottom:30px}h2{font-size:clamp(25px,4vw,36px);margin:10px 0 18px}.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}.mini .emoji{font-size:30px}.mini p{color:#e7d5e4;line-height:1.65;font-size:14px}.question{font-size:18px;line-height:1.6;font-weight:800}.answer{display:flex;gap:9px;flex-wrap:wrap}.answer input{flex:1;min-width:180px;padding:13px 15px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit}.feedback{color:var(--accent2);min-height:25px;margin-top:12px}.compliment{font-size:18px;line-height:1.7;font-weight:800;min-height:55px}.music{position:fixed;right:18px;bottom:18px;border:1px solid var(--accent);background:var(--panel);color:var(--accent2);border-radius:50%;width:52px;height:52px;font-size:20px}
 footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast{position:fixed;left:50%;bottom:85px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--accent2);color:#271225;border-radius:999px;padding:13px 20px;font-weight:900;transition:.3s;text-align:center;max-width:90%}.toast.show{opacity:1;transform:translate(-50%,0)}
@@ -36,35 +64,41 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 </div>
 <main><div class="hero">
 <div>
-<div class="eyebrow">МАЛЕНЬКОЕ ПРИГЛАШЕНИЕ · ТОЛЬКО ДЛЯ ТЕБЯ</div>
-<h1>Эй, ты!<br><span>Можно тебя украсть?</span></h1>
-<p class="lead" id="inviteText">Я тут подумал(а): было бы здорово провести время вместе. Поболтать, посмеяться, поиграть и просто побыть рядом. Ты согласен(на) на маленькое свидание? 💗</p>
-<div class="actions"><button class="btn yes" id="acceptBtn">ДА, С УДОВОЛЬСТВИЕМ 💞</button><button class="btn no" id="noBtn">НЕТ 🙈</button></div>
-<p style="font-size:12px;color:#dfc7da">P.S. Обещаю делиться вкусняшками и не занимать всё одеяло. Почти. 🥺</p>
+<div class="eyebrow">DUO INVITE / PRIVATE LOBBY</div>
+<h1>Есть идея.<br><span>Ты в деле?</span></h1>
+<p class="lead" id="inviteText">Предлагаю на время выключить лишний шум и провести вечер в хорошей компании. Можно зайти в игру, устроить мини-соревнование или просто зависнуть в голосовом. Выбирай формат — подстроимся.</p>
+<div class="actions"><button class="btn yes" id="acceptBtn">Я В ИГРЕ ↗</button><button class="btn no" id="noBtn">НЕ СЕГОДНЯ</button></div>
+<p style="font-size:12px;color:#dfc7da">Без обязательств и неловких речей. Просто хороший вечер, если тебе подходит.</p>
 </div>
-<div class="panel mascot-wrap"><div class="heart">💗</div><div class="mascot" id="mascot">🐱</div><div class="speech" id="speech">Мяу! Пойдём проведём время вместе?</div></div>
+<div class="panel mascot-wrap"><div class="heart">✦</div><div class="mascot"><div class="character cat3d" id="mascot"><div class="char-ear left"></div><div class="char-ear right"></div><div class="char-head"></div><div class="char-face">•　•</div><div class="char-muzzle"></div><div class="char-nose"></div><div class="char-body"></div><div class="char-heart">♥</div></div></div><div class="speech" id="speech">Лобби открыто. Жду твоего решения.</div></div>
 </div></main>
-<section><div class="eyebrow">ЧТО НАС ЖДЁТ</div><h2>План идеального вечера ✨</h2><div class="mini-grid">
+<section id="miniModes"><div class="eyebrow">SELECT YOUR MODE / 01</div><h2>Выбери режим на вечер</h2><p class="lead">Не обязательно решать всё заранее. Выбери стартовую точку — детали можно поменять.</p><div class="mini-grid">
+<div class="mini mode-card selected" data-mode="duo"><div class="emoji">🎯</div><b>DUO QUEUE</b><p>Заходим вдвоём, играем на результат. Проигравший выбирает следующий режим.</p><button type="button">Выбрать режим</button></div>
+<div class="mini mode-card" data-mode="chill"><div class="emoji">🎧</div><b>VOICE LOUNGE</b><p>Голосовой чат, музыка на фоне и разговоры без таймера.</p><button type="button">Выбрать режим</button></div>
+<div class="mini mode-card" data-mode="challenge"><div class="emoji">⚡</div><b>CHALLENGE</b><p>Три коротких раунда с небольшими заданиями друг для друга.</p><button type="button">Выбрать режим</button></div>
+<div class="mini mode-card" data-mode="mystery"><div class="emoji">🎲</div><b>RANDOM NIGHT</b><p>Пусть случайный выбор решит, во что играть и чем заняться.</p><button type="button">Выбрать режим</button></div>
+</div><div class="mode-note" id="modeNote">Выбран режим: DUO QUEUE. Можно поменять его в любой момент.</div></section>
+<section><div class="eyebrow">EVENING LOADOUT / 02</div><h2>Что берём с собой</h2><div class="mini-grid">
 <div class="mini"><div class="emoji">🍓</div><b>Вкусняшки</b><p>Выберем что-нибудь вкусное и поделимся самым последним кусочком.</p></div>
 <div class="mini"><div class="emoji">🎮</div><b>Игры и смех</b><p>Можно сыграть в PUBG или устроить свой маленький игровой вечер.</p></div>
 <div class="mini"><div class="emoji">🧸</div><b>Уютное время</b><p>Никакой спешки — только разговоры, улыбки и приятная компания.</p></div>
 </div></section>
-<section id="datePlan"><div class="eyebrow">НАШЕ МАЛЕНЬКОЕ ПЛАНИРОВАНИЕ</div><h2>Когда устроим наше приключение? 🗓️</h2><div class="panel">
-<p class="lead">Выбери удобное время, игру и настроение — пусть наш вечер начнётся с маленького плана 💗</p>
+<section id="datePlan"><div class="eyebrow">SESSION SETUP / 03</div><h2>Настроим совместную сессию</h2><div class="panel">
+<p class="lead">Укажи время старта, игру и формат. Сформируем короткое приглашение, которое можно отправить в один клик.</p>
 <div class="mini-grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
 <label>📅 День и время<input id="playWhen" type="datetime-local" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
 <label>🎮 Во что играем?<select id="playGame" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>PUBG</option><option>Minecraft</option><option>Roblox</option><option>Другая игра</option><option>Пока просто поболтаем</option></select></label>
 <label>🌷 Как проведём вечер?<select id="playMood" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#2b1a3b;color:white;font:inherit"><option>Уютный вечер вдвоём 🧸</option><option>Весёлый игровой вечер 🎉</option><option>Нежное виртуальное свидание 💗</option><option>Прогулка и разговоры 🌙</option></select></label>
 </div>
-<label style="display:block;margin-top:16px">💬 Твоё милое сообщение (необязательно)<textarea id="playNote" rows="2" placeholder="Например: захвати хорошее настроение, а обнимашки я обеспечу 💞" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></textarea></label>
+<label style="display:block;margin-top:16px">💬 Сообщение или заметка (необязательно)<textarea id="playNote" rows="2" placeholder="Например: буду онлайн за 10 минут до старта." style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></textarea></label>
 <label style="display:block;margin-top:16px">✈️ Твой Telegram username — куда ей написать (необязательно)<input id="telegramUser" type="text" inputmode="text" placeholder="@твой_username" autocomplete="off" style="display:block;width:100%;margin-top:8px;padding:13px;border-radius:14px;border:1px solid var(--accent);background:#ffffff12;color:white;font:inherit"></label>
-<div class="actions"><button class="btn yes" id="makePlanBtn">СОЗДАТЬ НАШ ПЛАН 💌</button><button class="btn no" id="telegramBtn">ОТПРАВИТЬ ПЛАН ✈️</button><button class="btn no" id="openChatBtn">ОТКРЫТЬ TELEGRAM ЧАТ 💬</button></div>
+<div class="actions"><button class="btn yes" id="makePlanBtn">СОБРАТЬ ПРИГЛАШЕНИЕ ↗</button><button class="btn no" id="telegramBtn">ПОДЕЛИТЬСЯ ✈️</button><button class="btn no" id="openChatBtn">ОТКРЫТЬ МОЙ TELEGRAM</button></div>
 <div class="feedback" id="planFeedback" aria-live="polite">Сначала выбери дату и время — я соберу красивое приглашение.</div>
 <div class="compliment" id="planPreview" aria-live="polite"></div>
 <p style="font-size:12px;color:#dfc7da">Для отправки откроется Telegram. Ты сможешь проверить текст и выбрать чат перед отправкой.</p>
 </div></section>
-<section><div class="eyebrow">СЕКРЕТНОЕ ПИСЬМО</div><h2>Разгадаешь мою загадку? 💌</h2><div class="panel"><div class="question">Что становится больше, когда им делятся, и делает обычный день особенным?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" id="solveBtn">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Правильно — тепло и любовь! А ещё я хочу делиться ими именно с тобой. Ты очень-очень особенный человек. 💗</div></div></section>
-<section><div class="eyebrow">КОМПЛИМЕНТ НА СЕГОДНЯ</div><h2>Тебе кое-что передали 🌷</h2><div class="panel"><div class="compliment" id="compliment">Ты заслуживаешь много улыбок, нежности и самых добрых слов. ♥</div><button class="btn yes" id="complimentBtn">ЕЩЁ ОДНУ МИЛОТУ ✨</button></div></section>
-<footer>СДЕЛАНО С НЕЖНОСТЬЮ · ДЛЯ ДВУХ 💗</footer>
-<button class="music" id="musicBtn" aria-label="Музыка">♫</button><div class="toast" id="toast">УРА! У НАС СВИДАНИЕ! 💗</div>
-<script src="./app.js?v=4" defer></script></body></html>
+<section><div class="eyebrow">SIDE QUEST / 04</div><h2>Разминка перед стартом</h2><div class="panel"><div class="question">Что из этого быстрее всего спасает неудачный матч?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" id="solveBtn">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Верно. Иногда хороший тиммейт и пара шуток полезнее любого буста. Раунд засчитан.</div></div></section>
+<section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
+<footer>DUO MODE · NO PRESSURE · JUST GOOD COMPANY</footer>
+<button class="music" id="musicBtn" aria-label="Музыка">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
+<script src="./app.js?v=5" defer></script></body></html>
