@@ -24,22 +24,22 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <body data-theme="neon">
 <header><div class="brand">LOVE<span>CLUB</span> 💗</div><div class="status" id="status">ОДНО СООБЩЕНИЕ ДЛЯ ТЕБЯ</div></header>
 <div class="toolbar" aria-label="Выбор темы">
-<button class="chip active" data-theme-choice="neon" onclick="setTheme('neon',this)">🌌 Неон</button>
-<button class="chip" data-theme-choice="forest" onclick="setTheme('forest',this)">🌲 Лес</button>
-<button class="chip" data-theme-choice="sunset" onclick="setTheme('sunset',this)">🌅 Закат</button>
-<button class="chip" data-theme-choice="cute" onclick="setTheme('cute',this)">🌸 Милота</button>
-<button class="chip" data-theme-choice="sky" onclick="setTheme('sky',this)">☁️ Ночное небо</button>
+<button type="button" class="chip active" data-theme-choice="neon">🌌 Неон</button>
+<button type="button" class="chip" data-theme-choice="forest">🌲 Лес</button>
+<button type="button" class="chip" data-theme-choice="sunset">🌅 Закат</button>
+<button type="button" class="chip" data-theme-choice="cute">🌸 Милота</button>
+<button type="button" class="chip" data-theme-choice="sky">☁️ Ночное небо</button>
 </div>
 <div class="toolbar" aria-label="Кто приглашает">
-<button class="chip active" id="catBtn" onclick="setPet('cat')">🐱 Котик</button>
-<button class="chip" id="dogBtn" onclick="setPet('dog')">🐶 Собачка</button>
+<button class="chip active" id="catBtn">🐱 Котик</button>
+<button class="chip" id="dogBtn">🐶 Собачка</button>
 </div>
 <main><div class="hero">
 <div>
 <div class="eyebrow">МАЛЕНЬКОЕ ПРИГЛАШЕНИЕ · ТОЛЬКО ДЛЯ ТЕБЯ</div>
 <h1>Эй, ты!<br><span>Можно тебя украсть?</span></h1>
 <p class="lead" id="inviteText">Я тут подумал(а): было бы здорово провести время вместе. Поболтать, посмеяться, поиграть и просто побыть рядом. Ты согласен(на) на маленькое свидание? 💗</p>
-<div class="actions"><button class="btn yes" onclick="accept()">ДА, С УДОВОЛЬСТВИЕМ 💞</button><button class="btn no" id="noBtn" onmouseenter="dodge()" onclick="dodge()">НЕТ 🙈</button></div>
+<div class="actions"><button class="btn yes" id="acceptBtn">ДА, С УДОВОЛЬСТВИЕМ 💞</button><button class="btn no" id="noBtn">НЕТ 🙈</button></div>
 <p style="font-size:12px;color:#dfc7da">P.S. Обещаю делиться вкусняшками и не занимать всё одеяло. Почти. 🥺</p>
 </div>
 <div class="panel mascot-wrap"><div class="heart">💗</div><div class="mascot" id="mascot">🐱</div><div class="speech" id="speech">Мяу! Пойдём проведём время вместе?</div></div>
@@ -49,17 +49,8 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <div class="mini"><div class="emoji">🎮</div><b>Игры и смех</b><p>Можно сыграть в PUBG или устроить свой маленький игровой вечер.</p></div>
 <div class="mini"><div class="emoji">🧸</div><b>Уютное время</b><p>Никакой спешки — только разговоры, улыбки и приятная компания.</p></div>
 </div></section>
-<section><div class="eyebrow">СЕКРЕТНОЕ ПИСЬМО</div><h2>Разгадаешь мою загадку? 💌</h2><div class="panel"><div class="question">Что становится больше, когда им делятся, и делает обычный день особенным?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" onclick="solve()">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Правильно — тепло и любовь! А ещё я хочу делиться ими именно с тобой. Ты очень-очень особенный человек. 💗</div></div></section>
-<section><div class="eyebrow">КОМПЛИМЕНТ НА СЕГОДНЯ</div><h2>Тебе кое-что передали 🌷</h2><div class="panel"><div class="compliment" id="compliment">Ты заслуживаешь много улыбок, нежности и самых добрых слов. ♥</div><button class="btn yes" onclick="newCompliment()">ЕЩЁ ОДНУ МИЛОТУ ✨</button></div></section>
+<section><div class="eyebrow">СЕКРЕТНОЕ ПИСЬМО</div><h2>Разгадаешь мою загадку? 💌</h2><div class="panel"><div class="question">Что становится больше, когда им делятся, и делает обычный день особенным?</div><div class="answer"><input id="answer" placeholder="Напиши свой ответ…"><button class="btn yes" id="solveBtn">ОТВЕТИТЬ 💗</button></div><div class="feedback" id="feedback"></div><div id="secret" class="compliment" hidden>Правильно — тепло и любовь! А ещё я хочу делиться ими именно с тобой. Ты очень-очень особенный человек. 💗</div></div></section>
+<section><div class="eyebrow">КОМПЛИМЕНТ НА СЕГОДНЯ</div><h2>Тебе кое-что передали 🌷</h2><div class="panel"><div class="compliment" id="compliment">Ты заслуживаешь много улыбок, нежности и самых добрых слов. ♥</div><button class="btn yes" id="complimentBtn">ЕЩЁ ОДНУ МИЛОТУ ✨</button></div></section>
 <footer>СДЕЛАНО С НЕЖНОСТЬЮ · ДЛЯ ДВУХ 💗</footer>
-<button class="music" id="musicBtn" onclick="toggleMusic()" aria-label="Музыка">♫</button><div class="toast" id="toast">УРА! У НАС СВИДАНИЕ! 💗</div>
-<script>
-function setTheme(theme,btn){document.body.dataset.theme=theme;document.querySelectorAll('[data-theme-choice]').forEach(x=>x.classList.toggle('active',x===btn));}
-function setPet(pet){const cat=pet==='cat';document.getElementById('mascot').textContent=cat?'🐱':'🐶';document.getElementById('speech').textContent=cat?'Мяу! Пойдём проведём время вместе?':'Гав! Я приготовил для тебя самое доброе приглашение!';document.getElementById('catBtn').classList.toggle('active',cat);document.getElementById('dogBtn').classList.toggle('active',!cat);}
-function accept(){document.getElementById('status').textContent='САМОЕ СЧАСТЛИВОЕ ДА 💗';document.getElementById('toast').classList.add('show');document.getElementById('speech').textContent='Урааа! Я так и знал(а)! Обнимаю!';document.getElementById('mascot').textContent='🥰';setTimeout(()=>document.getElementById('toast').classList.remove('show'),3000);}
-function dodge(){const b=document.getElementById('noBtn');b.style.transform='translate('+((Math.random()-.5)*140)+'px,'+((Math.random()-.5)*70)+'px)';b.textContent=['Может, всё-таки да? 🥺','Ой, не поймать! 🙈','Подумай ещё 💗'][Math.floor(Math.random()*3)];}
-function solve(){const v=document.getElementById('answer').value.toLowerCase();const ok=['любов','тепл','добр','забот','счаст'].some(x=>v.includes(x));document.getElementById('feedback').textContent=ok?'Угадал(а)! Секрет открыт 💌':'Подсказка: это то, чем хочется делиться с близкими.';if(ok)document.getElementById('secret').hidden=false;}
-document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')solve();});
-const compliments=['Твоя улыбка способна сделать мой день лучше. 💗','С тобой даже обычный вечер становится особенным.','Ты — мой любимый повод отвлечься от всех дел. 🌷','Надеюсь, сегодня с тобой случится что-нибудь чудесное.','Если бы можно было подарить объятие через экран — ты бы уже получил(а) тысячу! 🧸'];function newCompliment(){document.getElementById('compliment').textContent=compliments[Math.floor(Math.random()*compliments.length)];}
-let audio=null,osc=[];function toggleMusic(){if(!audio){audio=new(window.AudioContext||window.webkitAudioContext)();}if(osc.length){osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];document.getElementById('musicBtn').textContent='♫';return;}[261.63,329.63,392].forEach((freq,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.value=[.035,.018,.012][i];o.connect(g);g.connect(audio.destination);o.start();osc.push(o);});document.getElementById('musicBtn').textContent='Ⅱ';}
-</script></body></html>
+<button class="music" id="musicBtn" aria-label="Музыка">♫</button><div class="toast" id="toast">УРА! У НАС СВИДАНИЕ! 💗</div>
+<script src="./app.js?v=3" defer></script></body></html>
