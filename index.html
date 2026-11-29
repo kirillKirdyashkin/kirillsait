@@ -37,8 +37,13 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
 .char-mouth{position:absolute;top:103px;left:69px;width:19px;height:10px;border-bottom:3px solid #743448;border-radius:0 0 50% 50%;z-index:4}
 .char-cheek{position:absolute;top:83px;width:19px;height:9px;border-radius:50%;background:#f58c9d88;filter:blur(2px);z-index:2}
 .char-cheek.left{left:29px}.char-cheek.right{right:29px}
-.char-whiskers{position:absolute;top:89px;width:28px;height:20px;border-top:1px solid #ffe6d8aa;border-bottom:1px solid #ffe6d8aa;z-index:4}
-.char-whiskers.left{left:7px;transform:rotate(9deg)}.char-whiskers.right{right:7px;transform:rotate(-9deg)}
+/* Keep every facial detail in front of the 3D head surface. */
+.char-eyes,.char-muzzle,.char-nose,.char-mouth,.char-cheek{transform:translateZ(44px)}
+.char-brow{transform:translateZ(44px)}
+.char-brow.left{left:42px;transform:translateZ(44px) rotate(-12deg)}
+.char-brow.right{right:42px;transform:translateZ(44px) rotate(12deg)}
+.char-whiskers{position:absolute;top:89px;width:28px;height:20px;border-top:1px solid #ffe6d8aa;border-bottom:1px solid #ffe6d8aa;z-index:4;transform:translateZ(44px)}
+.char-whiskers.left{left:7px;transform:translateZ(44px) rotate(9deg)}.char-whiskers.right{right:7px;transform:translateZ(44px) rotate(-9deg)}
 .dog3d .char-whiskers{display:none}.dog3d .char-mouth{top:105px;border:0;width:16px;height:9px;background:#573044;border-radius:40% 40% 55% 55%}
 .dog3d .char-mouth:after{content:"";display:block;width:8px;height:6px;background:#f18a9a;border-radius:0 0 50% 50%;margin:6px auto 0}
 .music-panel{position:fixed;right:18px;bottom:80px;z-index:20;width:min(280px,calc(100vw - 36px));padding:14px;background:var(--panel);border:1px solid var(--accent);border-radius:18px;box-shadow:0 14px 40px #0006}
@@ -117,4 +122,4 @@ footer{text-align:center;color:#d1b8cf;font-size:12px;padding-bottom:35px}.toast
 <section><div class="eyebrow">DROP / 05</div><h2>Случайный бонус</h2><div class="panel"><div class="compliment" id="compliment">Сегодняшний бонус: +10 к настроению и один повод улыбнуться.</div><button class="btn yes" id="complimentBtn">СМЕНИТЬ БОНУС ↻</button></div></section>
 <footer>DUO MODE · NO PRESSURE · JUST GOOD COMPANY</footer>
 <div class="music-panel" id="musicPanel" hidden><label for="musicTrack">ВЫБЕРИ МУЗЫКУ</label><select id="musicTrack"><option value="off">Без музыки</option><option value="lofi">Lo-fi вечер</option><option value="game">Game night</option><option value="soft">Мягкая мелодия</option></select><p id="musicStatus">Выбери настроение — музыка запускается после нажатия кнопки.</p></div><button class="music" id="musicBtn" aria-label="Открыть настройки музыки" aria-expanded="false">♫</button><div class="toast" id="toast">ЛОББИ СОБРАНО. ПОЕХАЛИ?</div>
-<script src="./app.js?v=6" defer></script></body></html>
+<script src="./app.js?v=7" defer></script></body></html>
